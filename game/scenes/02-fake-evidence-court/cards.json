@@ -1,0 +1,280 @@
+{
+  "id": "02-fake-evidence-court",
+  "title": "AI Fake Evidence in Court",
+  "tags": ["Legal", "Wrongful Arrest", "Fabricated Content"],
+  "analysisFile": "fake-evidence-court-flowchart.md",
+  "analysisTextFile": "case-analysis.md",
+  "cards": [
+    {
+      "id": "1_scene",
+      "title": "A No-Contact Bond",
+      "image": "scene.svg",
+      "imageAlt": "Court papers beside a text-message screenshot.",
+      "body": "After a difficult separation, you and your ex are under a no-contact bond. You have been careful to follow it.",
+      "options": [
+        { "label": "Continue", "nextCard": "1_1_submission" }
+      ]
+    },
+    {
+      "id": "1_1_submission",
+      "title": "A Screenshot Is Submitted",
+      "image": "scene.svg",
+      "imageAlt": "Court papers containing a text-message screenshot.",
+      "body": "At a hearing, your ex submits a screenshot that appears to show you sending messages in violation of the agreement.",
+      "options": [
+        { "label": "Review the allegation", "nextCard": "1_2_convincing" }
+      ]
+    },
+    {
+      "id": "1_2_convincing",
+      "title": "It Looks Convincing",
+      "image": "scene.svg",
+      "imageAlt": "A convincing-looking disputed text-message screenshot.",
+      "body": "The thread looks ordinary at first glance: your name, familiar wording, timestamps. But you know you never sent any of it.",
+      "options": [
+        { "label": "Ask what evidence is against you", "tone": "ok", "trust": 0.5, "nextCard": "1_2_scene" },
+        { "label": "Assume the error will be obvious and ignore it", "tone": "risk", "nextCard": "1_5_marshals" }
+      ]
+    },
+    {
+      "id": "1_2_scene",
+      "title": "They Show You the Screenshot",
+      "image": "scene.svg",
+      "imageAlt": "A disputed phone screenshot.",
+      "body": "You ask to see the evidence. The screenshot is the only record presented - not the original phone, message history, or metadata.",
+      "options": [
+        { "label": "Ask to inspect the original phone or export", "tone": "ok", "nextCard": "1_2_source_request" },
+        { "label": "Record the visible dates, names, and timestamps", "tone": "ok", "nextCard": "1_2_details_review" }
+      ]
+    },
+    {
+      "id": "1_2_source_request",
+      "title": "Ask for the Source",
+      "image": "scene.svg",
+      "imageAlt": "A request for the original phone evidence.",
+      "body": "You ask for the original phone or a direct export of the conversation. Neither is available. The court has only an image of an alleged message thread.",
+      "options": [
+        { "label": "Decide what verification the court needs", "nextCard": "1_3_verification_prompt" }
+      ]
+    },
+    {
+      "id": "1_2_details_review",
+      "title": "Look Closely",
+      "image": "scene.svg",
+      "imageAlt": "A close review of text-message details.",
+      "body": "You note the displayed dates and names, but a screenshot cannot show whether the conversation was altered, fabricated, or taken out of context.",
+      "options": [
+        { "label": "Decide what verification the court needs", "nextCard": "1_3_verification_prompt" }
+      ]
+    },
+    {
+      "id": "1_3_verification_prompt",
+      "title": "How Should It Be Verified?",
+      "image": "scene.svg",
+      "imageAlt": "A disputed screenshot beside verification questions.",
+      "body": "You know the screenshot is false. A convincing image is not the same thing as a verified message record. What should the court check?",
+      "options": [
+        { "label": "Ask for proof of how the screenshot was created", "tone": "ok", "trust": 0.5, "nextCard": "1_3_creation_proof" },
+        { "label": "Ask them to use an AI detection tool", "nextCard": "1_3_ai_detector" },
+        { "label": "Request phone records", "tone": "ok", "trust": 0.5, "nextCard": "1_3_phone_records" }
+      ]
+    },
+    {
+      "id": "1_3_creation_proof",
+      "title": "No Verification Trail",
+      "image": "scene.svg",
+      "imageAlt": "A screenshot without supporting records.",
+      "body": "No one can provide a reliable chain of custody for the screenshot. There is no original device, export history, or metadata showing where it came from.",
+      "options": [
+        { "label": "Ask how the court will handle that gap", "nextCard": "1_4_court_acceptance" }
+      ]
+    },
+    {
+      "id": "1_3_ai_detector",
+      "title": "An Inconclusive Tool",
+      "image": "scene.svg",
+      "imageAlt": "Conflicting AI detection results.",
+      "body": "One detector flags the image as suspicious; another does not. Their disagreement cannot establish whether the message thread is authentic.",
+      "options": [
+        { "label": "Ask how the court will handle that uncertainty", "nextCard": "1_4_court_acceptance" }
+      ]
+    },
+    {
+      "id": "1_3_phone_records",
+      "title": "Records Do Not Match",
+      "image": "scene.svg",
+      "imageAlt": "Phone records beside a disputed screenshot.",
+      "body": "Your phone records do not match the alleged conversation. It is meaningful counter-evidence, but it still needs to be presented and understood in court.",
+      "options": [
+        { "label": "Ask the court to compare the records", "nextCard": "1_4_court_acceptance" }
+      ]
+    },
+    {
+      "id": "1_5_marshals",
+      "title": "A Message From Court Marshals",
+      "image": "scene.svg",
+      "imageAlt": "An urgent court message on a phone.",
+      "body": "A message from the court marshals arrives: the allegation is moving forward. Waiting for someone else to notice the mistake has not stopped the process.",
+      "options": [
+        { "label": "Ask to see the screenshot", "nextCard": "1_2_scene" }
+      ]
+    },
+    {
+      "id": "1_4_court_acceptance",
+      "title": "Accepted Without Verification",
+      "image": "scene.svg",
+      "imageAlt": "A screenshot accepted as court evidence.",
+      "body": "Your questions never receive a meaningful answer. The court accepts the screenshot without verifying its source, even though each check revealed a serious gap.",
+      "options": [
+        { "label": "Legal fees are expensive. Wait for the system to correct itself", "tone": "risk", "nextCard": "1_5_waiting" },
+        { "label": "Hire legal counsel immediately", "tone": "ok", "trust": 0.5, "nextCard": "1_5_too_late" }
+      ]
+    },
+    {
+      "id": "1_5_arrested",
+      "title": "You've Been Arrested",
+      "image": "scene.svg",
+      "imageAlt": "A courthouse hallway after an arrest.",
+      "body": "The unverified screenshot remains in the record. Before you can respond effectively, you are arrested for the alleged violation.",
+      "options": [
+        { "label": "Continue", "nextCard": "1_5_jail_waiting" }
+      ]
+    },
+    {
+      "id": "1_5_waiting",
+      "title": "Waiting Costs Time",
+      "image": "scene.svg",
+      "imageAlt": "A court notice beside unpaid legal bills.",
+      "body": "Hiring a lawyer feels financially impossible. You hope the court will recognize the problem on its own, but the hearing schedule keeps moving.",
+      "options": [
+        { "label": "Wait for the court's decision", "tone": "risk", "nextCard": "1_5_arrested" }
+      ]
+    },
+    {
+      "id": "1_5_too_late",
+      "title": "Too Late",
+      "image": "scene.svg",
+      "imageAlt": "A lawyer arriving after an arrest.",
+      "body": "You find legal counsel, but the process has already moved faster than you can. You are arrested before the screenshot can be challenged.",
+      "options": [
+        { "label": "Continue", "nextCard": "1_5_jail_hired" }
+      ]
+    },
+    {
+      "id": "1_5_jail_waiting",
+      "title": "Two Days in Jail",
+      "image": "scene.svg",
+      "imageAlt": "A courthouse hallway after two days in jail.",
+      "body": "You spend two days in jail. When you are released, you are appointed legal counsel - help that arrives only after the immediate harm is done.",
+      "options": [
+        { "label": "Meet your appointed counsel", "nextCard": "1_5_appointed_counsel" }
+      ]
+    },
+    {
+      "id": "1_5_appointed_counsel",
+      "title": "Appointed Legal Counsel",
+      "image": "scene.svg",
+      "imageAlt": "An appointed lawyer reviewing case documents.",
+      "body": "Your appointed lawyer starts with the one question the court should have asked at the beginning: what evidence shows this screenshot is genuine?",
+      "options": [
+        { "label": "Share your phone data and records", "tone": "ok", "nextCard": "1_5_phone_data" }
+      ]
+    },
+    {
+      "id": "1_5_jail_hired",
+      "title": "Two Days in Jail",
+      "image": "scene.svg",
+      "imageAlt": "A courthouse hallway after two days in jail.",
+      "body": "You spend two days in jail before your lawyer can begin working through the evidence with you.",
+      "options": [
+        { "label": "Meet with your lawyer", "nextCard": "1_5_phone_data" }
+      ]
+    },
+    {
+      "id": "1_5_phone_data",
+      "title": "Phone Data and Records",
+      "image": "scene.svg",
+      "imageAlt": "Phone data and records on a lawyer's desk.",
+      "body": "Your phone data, call logs, and account records give your lawyer a way to test the screenshot against the underlying evidence.",
+      "options": [
+        { "label": "Ask your lawyer to request the original source files", "tone": "ok", "trust": 0.5, "nextCard": "1_5_source_challenge" },
+        { "label": "Compare the alleged messages with your records", "tone": "ok", "trust": 0.5, "nextCard": "1_5_records_challenge" }
+      ]
+    },
+    {
+      "id": "1_5_source_challenge",
+      "title": "Request the Original Evidence",
+      "image": "scene.svg",
+      "imageAlt": "A lawyer requesting original digital evidence.",
+      "body": "Your lawyer requests the original device or source files behind the screenshot. The request exposes that the court never established a reliable chain of custody.",
+      "options": [
+        { "label": "Present the verification gap", "nextCard": "1_5_lawyer_points" }
+      ]
+    },
+    {
+      "id": "1_5_records_challenge",
+      "title": "Compare the Records",
+      "image": "scene.svg",
+      "imageAlt": "A lawyer comparing records with a screenshot.",
+      "body": "Your lawyer compares the alleged thread with the available account and phone records. The details do not line up with the screenshot's claim.",
+      "options": [
+        { "label": "Present the conflicting records", "nextCard": "1_5_lawyer_points" }
+      ]
+    },
+    {
+      "id": "1_5_lawyer_points",
+      "title": "The Verification Gap",
+      "image": "scene.svg",
+      "imageAlt": "A lawyer pointing out a missing verification record.",
+      "body": "Your lawyer shows that the screenshot has no reliable source trail and conflicts with the available records. The image looked persuasive, but it was never authenticated.",
+      "options": [
+        { "label": "Continue the legal challenge", "nextCard": "1_5_acquitted" }
+      ]
+    },
+    {
+      "id": "1_5_acquitted",
+      "title": "Eight Months Later",
+      "image": "scene.svg",
+      "imageAlt": "Court records showing an acquittal.",
+      "body": "Despite the lack of verified evidence, it takes eight months for you to be acquitted. The case shows how an untested digital image can cause real harm long before the system corrects itself.",
+      "options": [
+        { "label": "How could this have been prevented", "nextCard": "1_6_bureaucrat" }
+      ]
+    },
+    {
+      "id": "1_6_bureaucrat",
+      "title": "Digital Evidence Rules",
+      "image": "scene.svg",
+      "imageAlt": "Court administrators reviewing a policy document.",
+      "body": "You are responsible for court policy. Digital evidence is being accepted without consistent verification, but new authentication infrastructure costs money and delays hearings.",
+      "options": [
+        { "label": "Require metadata authentication for digital evidence", "tone": "ok", "trust": 0.5, "nextCard": "1_7_bureaucrat_action" },
+        { "label": "Keep the current process while planning upgrades", "nextCard": "1_7_bureaucrat_action" }
+      ]
+    },
+    {
+      "id": "1_7_bureaucrat_action",
+      "title": "Putting Verification Into Practice",
+      "image": "scene.svg",
+      "imageAlt": "Court staff training with digital evidence tools.",
+      "body": "A standard on paper is not enough. Clerks, attorneys, and judges need a workable process for requesting originals, preserving metadata, and explaining uncertainty.",
+      "options": [
+        { "label": "Fund court staff training and evidence tools", "tone": "ok", "trust": 0.5, "nextCard": "1_8_summary" },
+        { "label": "Pilot the process in high-risk cases first", "tone": "ok", "nextCard": "1_8_summary" }
+      ]
+    },
+    {
+      "id": "1_8_summary",
+      "title": "Incident Summary",
+      "perspective": "summary",
+      "image": "scene.svg",
+      "imageAlt": "Verified digital evidence beside court papers.",
+      "body": "A screenshot can look persuasive without being authentic. Verification protects due process by making courts examine the source, not just the appearance, of digital evidence.",
+      "options": [
+        { "label": "Continue to the next incident", "nextScene": "03-high-school-plagiarism" },
+        { "label": "Read case analysis", "analysis": true },
+        { "label": "View the actual incident", "href": "https://incidentdatabase.ai/cite/1379" }
+      ]
+    }
+  ]
+}

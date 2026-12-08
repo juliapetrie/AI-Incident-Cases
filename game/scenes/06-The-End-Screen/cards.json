@@ -1,0 +1,8 @@
+{
+  "id": "06-The-End-Screen",
+  "title": "The End",
+  "kind": "ending",
+  "cards": [
+    { "id": "1_scene", "title": "Thanks for playing!", "perspective": "ending", "image": "scene.svg", "imageAlt": "End screen.", "body": "We hope you learned what happens when we don't have systems in place promoting trustworthy AI.", "options": [] }
+  ]
+}

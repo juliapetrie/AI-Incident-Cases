@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Trustworthy AI Visual Prototype</title>
+    <link rel="stylesheet" href="./style.css?v=case-analysis-4">
+  </head>
+  <body>
+    <main class="shell">
+      <section class="stage" aria-live="polite">
+        <header class="topbar">
+          <div class="brand-lockup">
+            <p class="eyebrow" id="scene-kicker">Loading</p>
+            <p class="game-name">Trustworthy AI</p>
+          </div>
+        </header>
+
+        <div class="trust-panel" aria-label="Overall trustworthiness">
+          <div class="trust-heading">
+            <span>Trustworthiness</span>
+            <span id="trust-value">5 / 10</span>
+          </div>
+          <div class="trust-meter" role="progressbar" aria-label="Trustworthiness score" aria-valuemin="0" aria-valuemax="10" aria-valuenow="5">
+            <span class="trust-fill" id="trust-fill"></span>
+          </div>
+        </div>
+
+        <div class="route-panel" aria-label="Incident progress">
+          <p class="route-label">Incident route</p>
+          <div class="route-track" id="route-track"></div>
+        </div>
+
+        <div class="card" id="story-card">
+          <div class="image-frame">
+            <img id="card-image" alt="">
+          </div>
+          <div class="copy">
+            <p class="perspective-label" id="perspective-label"></p>
+            <h1 id="card-title">Trustworthy AI</h1>
+            <p id="card-body"></p>
+            <div class="options" id="options"></div>
+          </div>
+        </div>
+
+        <footer class="status">
+          <span id="state-label"></span>
+          <button class="icon-button" id="restart-button" type="button" title="Restart game" aria-label="Restart game">
+            Restart
+          </button>
+        </footer>
+
+        <div class="temporary-tags" id="scene-tags" aria-label="Scene tags"></div>
+
+        <dialog class="case-analysis-modal" id="case-analysis-modal" aria-labelledby="case-analysis-title">
+          <div class="analysis-modal-header">
+            <div>
+              <p class="perspective-label">Case analysis</p>
+              <h2 id="case-analysis-title">Case analysis</h2>
+            </div>
+            <button class="analysis-close" id="case-analysis-close" type="button">Close</button>
+          </div>
+          <div class="analysis-columns">
+            <section class="analysis-pane" aria-labelledby="case-notes-heading">
+              <h3 id="case-notes-heading">Case notes</h3>
+              <article class="analysis-pane-content" id="case-analysis-notes"></article>
+            </section>
+            <section class="analysis-pane" aria-labelledby="case-flowchart-heading">
+              <h3 id="case-flowchart-heading">Decision flow</h3>
+              <article class="analysis-pane-content" id="case-analysis-flowchart"></article>
+            </section>
+          </div>
+        </dialog>
+      </section>
+    </main>
+
+    <script type="module" src="./game.js?v=case-analysis-4"></script>
+  </body>
+</html>

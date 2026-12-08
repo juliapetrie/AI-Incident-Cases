@@ -1,0 +1,100 @@
+{
+  "id": "04-iran-protester-images",
+  "title": "AI-Generated Iranian Protester Images",
+  "tags": ["Disinformation", "Human Rights", "Fabricated Content"],
+  "analysisFile": "iran-protester-images-flowchart.md",
+  "analysisTextFile": "case-analysis.md",
+  "cards": [
+    {
+      "id": "1_scene",
+      "title": "These Women Are About to Be Executed",
+      "image": "scene.svg",
+      "imageAlt": "A social media post on a phone.",
+      "body": "You see a post from the U.S. President claiming eight Iranian women face imminent execution, accompanied by striking portraits.",
+      "options": [
+        { "label": "Read the post closely", "nextCard": "1_2_scene" },
+        { "label": "Check whether a trusted reporter has confirmed it", "tone": "ok", "nextCard": "1_2_scene" }
+      ]
+    },
+    {
+      "id": "1_2_scene",
+      "title": "A Powerful Image",
+      "image": "scene.svg",
+      "imageAlt": "AI-enhanced portraits in a social media post.",
+      "body": "The women are real political prisoners, but the images are AI-enhanced and the execution claim is unverified. The post is spreading faster than journalists can check it.",
+      "options": [
+        { "label": "Decide how to respond", "nextCard": "1_3_response" },
+        { "label": "Save the post and look for a primary source", "tone": "ok", "nextCard": "1_3_response" }
+      ]
+    },
+    {
+      "id": "1_3_response",
+      "title": "Amplify or Verify?",
+      "image": "scene.svg",
+      "imageAlt": "Share and verification buttons on a phone.",
+      "body": "You want to support the women, but every share can make an unverified claim harder to correct.",
+      "options": [
+        { "label": "Share it to spread awareness", "tone": "risk", "nextCard": "1_4_aftermath" },
+        { "label": "Investigate the source", "tone": "ok", "trust": 0.5, "nextCard": "1_4_aftermath" },
+        { "label": "Wait for verification before acting", "tone": "ok", "trust": 0.5, "nextCard": "1_4_aftermath" }
+      ]
+    },
+    {
+      "id": "1_4_aftermath",
+      "title": "The Claim Becomes a Weapon",
+      "image": "scene.svg",
+      "imageAlt": "Conflicting news coverage on a screen.",
+      "body": "Iran points to the misinformation to dismiss the underlying human-rights abuses as fake. A false detail has become a way to undermine the real story.",
+      "options": [
+        { "label": "Follow the public response", "nextCard": "1_5_officials" },
+        { "label": "Correct the unverified detail when you see it shared", "tone": "ok", "nextCard": "1_5_officials" }
+      ]
+    },
+    {
+      "id": "1_5_officials",
+      "title": "Official Amplification",
+      "image": "scene.svg",
+      "imageAlt": "Government communications staff reviewing a post.",
+      "body": "Government accounts had amplified the images without verification. The damage now reaches beyond one post: it shapes whether audiences trust future claims about real abuses.",
+      "options": [
+        { "label": "Request a review of the official post", "tone": "ok", "nextCard": "1_6_bureaucrat" },
+        { "label": "Move to the policy decision", "nextCard": "1_6_bureaucrat" }
+      ]
+    },
+    {
+      "id": "1_6_bureaucrat",
+      "title": "Official Posts During a Crisis",
+      "image": "scene.svg",
+      "imageAlt": "Government communications staff reviewing standards.",
+      "body": "You set communications standards during a diplomatic crisis. You need to support urgent advocacy without publishing visual claims that government accounts cannot substantiate.",
+      "options": [
+        { "label": "Require verification before official amplification", "tone": "ok", "trust": 0.5, "nextCard": "1_7_bureaucrat_action" },
+        { "label": "Allow immediate posts with prominent uncertainty labels", "nextCard": "1_7_bureaucrat_action" }
+      ]
+    },
+    {
+      "id": "1_7_bureaucrat_action",
+      "title": "Making Uncertainty Visible",
+      "image": "scene.svg",
+      "imageAlt": "Government communications staff preparing verified information.",
+      "body": "During a crisis, silence can also cause harm. Your communications team needs a practical workflow for checking claims, updating posts, and showing the public what remains uncertain.",
+      "options": [
+        { "label": "Create a rapid verification desk for official posts", "tone": "ok", "trust": 0.5, "nextCard": "1_8_summary" },
+        { "label": "Publish corrections and source notes alongside updates", "tone": "ok", "nextCard": "1_8_summary" }
+      ]
+    },
+    {
+      "id": "1_8_summary",
+      "title": "Incident Summary",
+      "perspective": "summary",
+      "image": "scene.svg",
+      "imageAlt": "A carefully sourced public information post.",
+      "body": "Real suffering can be undermined by unverified visual claims. Fast communication is strongest when it preserves the distinction between confirmed facts, credible reports, and open questions.",
+      "options": [
+        { "label": "Continue to the next incident", "nextScene": "05-voice-clone-scam" },
+        { "label": "Read case analysis", "analysis": true },
+        { "label": "View the actual incident", "href": "https://incidentdatabase.ai/cite/1468" }
+      ]
+    }
+  ]
+}

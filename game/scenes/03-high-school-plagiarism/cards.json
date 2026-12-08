@@ -1,0 +1,99 @@
+{
+  "id": "03-high-school-plagiarism",
+  "title": "Hingham High School AI Plagiarism",
+  "tags": ["Unintentional Fabrication", "Academic Integrity", "Hallucination"],
+  "analysisFile": "high-school-plagiarism-flowchart.md",
+  "analysisTextFile": "case-analysis.md",
+  "cards": [
+    {
+      "id": "1_scene",
+      "title": "I Swear I Wrote This!",
+      "image": "scene.svg",
+      "imageAlt": "A history essay on a laptop.",
+      "body": "You use Grammarly while writing a history project. You submit it without checking every citation, unaware that the tool has added references to books that do not exist.",
+      "options": [
+        { "label": "Continue", "nextCard": "1_2_scene" }
+      ]
+    },
+    {
+      "id": "1_2_scene",
+      "title": "The Citation Check",
+      "image": "scene.svg",
+      "imageAlt": "A teacher reviewing citations in an essay.",
+      "body": "Your teacher searches for one of the books in your bibliography and cannot find it. Then they find another reference that does not exist either.",
+      "options": [
+        { "label": "Open the integrity notice", "nextCard": "1_3_notice" },
+        { "label": "Ask your teacher which citations were flagged", "tone": "ok", "nextCard": "1_3_notice" }
+      ]
+    },
+    {
+      "id": "1_3_notice",
+      "title": "A Failing Grade",
+      "image": "scene.svg",
+      "imageAlt": "A school integrity violation notice.",
+      "body": "The school flags the work as an integrity violation and gives you a failing grade. The citations are fake, but the project itself was your work.",
+      "options": [
+        { "label": "Decide how to respond", "nextCard": "1_4_response" },
+        { "label": "Collect your draft history first", "tone": "ok", "nextCard": "1_4_response" }
+      ]
+    },
+    {
+      "id": "1_4_response",
+      "title": "What Counts as Your Work?",
+      "image": "scene.svg",
+      "imageAlt": "A student deciding how to respond to a school notice.",
+      "body": "The policy does not clearly distinguish drafting, grammar help, citation generation, and plagiarism. You have to choose how to challenge or accept the decision.",
+      "options": [
+        { "label": "Dispute the accusation", "tone": "ok", "nextCard": "1_5_review" },
+        { "label": "Accept responsibility for the citations", "nextCard": "1_5_review" },
+        { "label": "Ask your parents to challenge the school", "nextCard": "1_5_review" }
+      ]
+    },
+    {
+      "id": "1_5_review",
+      "title": "A Policy Gap",
+      "image": "scene.svg",
+      "imageAlt": "School staff reviewing a student submission.",
+      "body": "Your case reveals a gap in the rules. Students are using AI tools that are embedded in everyday writing, while schools lack shared standards for checking how those tools were used.",
+      "options": [
+        { "label": "Ask the school to clarify its AI rules", "tone": "ok", "nextCard": "1_6_bureaucrat" },
+        { "label": "Move to the policy decision", "nextCard": "1_6_bureaucrat" }
+      ]
+    },
+    {
+      "id": "1_6_bureaucrat",
+      "title": "Writing the AI Policy",
+      "image": "scene.svg",
+      "imageAlt": "School leaders discussing an AI policy.",
+      "body": "A court case forces school leaders to decide what AI assistance is acceptable and what verification students must provide before punishment is imposed.",
+      "options": [
+        { "label": "Allow limited AI help with citation verification", "tone": "ok", "trust": 0.5, "nextCard": "1_7_bureaucrat_action" },
+        { "label": "Keep a broad prohibition on AI-assisted work", "nextCard": "1_7_bureaucrat_action" }
+      ]
+    },
+    {
+      "id": "1_7_bureaucrat_action",
+      "title": "Supporting Students and Teachers",
+      "image": "scene.svg",
+      "imageAlt": "A teacher guiding students through source verification.",
+      "body": "Whatever the policy says, students and teachers need usable guidance. The school must decide how to build verification into ordinary assignments instead of relying on punishment after the fact.",
+      "options": [
+        { "label": "Teach citation checks alongside AI literacy", "tone": "ok", "trust": 0.5, "nextCard": "1_8_summary" },
+        { "label": "Create an appeal process with human review", "tone": "ok", "nextCard": "1_8_summary" }
+      ]
+    },
+    {
+      "id": "1_8_summary",
+      "title": "Incident Summary",
+      "perspective": "summary",
+      "image": "scene.svg",
+      "imageAlt": "A student checking sources in an essay.",
+      "body": "AI can create errors inside work a student genuinely wrote. Clear expectations, source checks, and a fair review process make academic integrity more reliable than a blanket assumption.",
+      "options": [
+        { "label": "Continue to the next incident", "nextScene": "04-iran-protester-images" },
+        { "label": "Read case analysis", "analysis": true },
+        { "label": "View the actual incident", "href": "https://incidentdatabase.ai/cite/843" }
+      ]
+    }
+  ]
+}

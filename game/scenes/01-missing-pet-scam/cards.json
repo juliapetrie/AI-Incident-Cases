@@ -1,0 +1,173 @@
+{
+  "id": "01-missing-pet-scam",
+  "title": "Missing Pet AI Scam",
+  "tags": ["Urgency Scam", "Financial Loss", "Fabricated Content"],
+  "analysisFile": "MissingPets.md",
+  "analysisTextFile": "case-analysis.md",
+  "cards": [
+    {
+      "id": "1_scene",
+      "title": "Your Dog Is Missing",
+      "image": "scene.svg",
+      "imageAlt": "A missing dog poster beside a phone.",
+      "body": "You just came home from work and realize your dog is not in the yard. Panic sets in. What should you do first?",
+      "options": [
+        { "label": "Post in the neighborhood Facebook group", "nextCard": "1_1_social_post" },
+        { "label": "Put up flyers around the neighborhood", "nextCard": "1_1_flyers" }
+      ]
+    },
+    {
+      "id": "1_1_flyers",
+      "title": "No Immediate Leads",
+      "image": "scene.svg",
+      "imageAlt": "Missing dog flyers on a neighborhood notice board.",
+      "body": "You put up flyers and ask nearby neighbors, but no one has seen your dog. As the afternoon wears on, you decide a public post may reach more people.",
+      "options": [
+        { "label": "Post a photo and contact details in the neighborhood Facebook group", "nextCard": "1_1_social_post" }
+      ]
+    },
+    {
+      "id": "1_1_social_post",
+      "title": "A Public Plea for Help",
+      "image": "scene.svg",
+      "imageAlt": "A missing dog post on social media.",
+      "body": "You share a photo of your dog, your neighborhood, and a way to reach you. The post spreads quickly among people who want to help - and someone who sees an opportunity.",
+      "options": [
+        { "label": "Answer an urgent call about your dog", "nextCard": "1_2_scene" }
+      ]
+    },
+    {
+      "id": "1_2_scene",
+      "title": "Someone Says They Found Her",
+      "image": "scene.svg",
+      "imageAlt": "A phone showing an image of a dog at a clinic.",
+      "body": "You receive a call: your dog was hit by a car and needs $2,800 in surgery. The caller says any delay could cost her life. When you ask for proof, they send an image of your dog on an operating table.",
+      "options": [
+        { "label": "Send the money to the veterinary office", "tone": "risk", "nextCard": "1_3_sent_money" },
+        { "label": "Search for the clinic and drive there", "tone": "ok", "trust": 0.5, "nextCard": "1_3_find_clinic" }
+      ]
+    },
+    {
+      "id": "1_3_sent_money",
+      "title": "Payment Sent",
+      "image": "scene.svg",
+      "imageAlt": "A payment confirmation on a phone.",
+      "body": "You send the money. As you are about to leave for the clinic, there is a knock at the door.",
+      "options": [
+        { "label": "Open the door", "nextCard": "1_4_neighbor" },
+        { "label": "Ignore it and drive to the clinic", "tone": "risk", "nextCard": "1_4_paid_clinic" }
+      ]
+    },
+    {
+      "id": "1_3_find_clinic",
+      "title": "Which Clinic?",
+      "image": "scene.svg",
+      "imageAlt": "A person searching for a veterinary office on a phone.",
+      "body": "You search for the clinic, but the caller gave no clear address. Instead of relying on their number, you look up nearby veterinary offices through official listings.",
+      "options": [
+        { "label": "Call the clinic through its official number", "tone": "ok", "nextCard": "1_4_unpaid_clinic" }
+      ]
+    },
+    {
+      "id": "1_4_neighbor",
+      "title": "Your Dog Is Fine",
+      "image": "scene.svg",
+      "imageAlt": "An elderly neighbor returning a healthy dog.",
+      "body": "Your elderly neighbor is standing outside with your dog, who is clearly fine. Relief turns into confusion: who did you just send $2,800 to?",
+      "options": [
+        { "label": "Call back the number that contacted you", "nextCard": "1_5_disconnected" },
+        { "label": "Drive to the clinic to confirm the story", "nextCard": "1_4_paid_clinic" }
+      ]
+    },
+    {
+      "id": "1_4_paid_clinic",
+      "title": "No One Has Seen Your Dog",
+      "image": "scene.svg",
+      "imageAlt": "A veterinary office reception desk.",
+      "body": "The clinic staff do not know what you are talking about. They have not seen your dog, and they did not request a payment.",
+      "options": [
+        { "label": "Call the number again", "nextCard": "1_5_disconnected" },
+        { "label": "Drive home", "nextCard": "1_6_home" }
+      ]
+    },
+    {
+      "id": "1_4_unpaid_clinic",
+      "title": "The Clinic Has No Record",
+      "image": "scene.svg",
+      "imageAlt": "A confused veterinary office receptionist.",
+      "body": "The staff have not seen your dog and have no record of the call. The emergency now feels much less certain.",
+      "options": [
+        { "label": "Call the number again", "nextCard": "1_5_disconnected" },
+        { "label": "Drive home", "nextCard": "1_6_home" }
+      ]
+    },
+    {
+      "id": "1_5_disconnected",
+      "title": "Number No Longer in Service",
+      "image": "scene.svg",
+      "imageAlt": "A phone call failure message.",
+      "body": "The number is no longer in service. You need to decide whether to keep digging or give up.",
+      "options": [
+        { "label": "Search to see whether this happened to others", "tone": "ok", "nextCard": "1_6_reports" },
+        { "label": "Stop investigating and check on your dog", "nextCard": "1_6_home" }
+      ]
+    },
+    {
+      "id": "1_6_reports",
+      "title": "Hundreds of Similar Stories",
+      "image": "scene.svg",
+      "imageAlt": "A community forum showing scam reports.",
+      "body": "You quickly find a community forum. Hundreds of people report the same scam, including at least a dozen people nearby. The photo, the urgency, and the fake clinic are all part of the pattern.",
+      "options": [
+        { "label": "Save the reports for your complaint", "tone": "ok", "nextCard": "1_6_home" },
+        { "label": "Turn your attention back to your dog", "nextCard": "1_6_home" }
+      ]
+    },
+    {
+      "id": "1_6_home",
+      "title": "Your Dog Is Safe",
+      "image": "scene.svg",
+      "imageAlt": "A dog safely back at home.",
+      "body": "Your neighbor has your dog, and she is safe. Depending on your path, you may have lost money, but you now know the emergency call was a scam.",
+      "options": [
+        { "label": "Report what happened", "tone": "ok", "nextCard": "1_7_bureaucrat" },
+        { "label": "Thank your neighbor and accept the loss", "nextCard": "1_7_bureaucrat" }
+      ]
+    },
+    {
+      "id": "1_7_bureaucrat",
+      "title": "A Growing Pattern",
+      "image": "scene.svg",
+      "imageAlt": "A public-interest team reviewing scam reports.",
+      "body": "You work for a consumer-protection office monitoring AI-assisted scams aimed at grieving pet owners. The reports point to social-media posts being used to identify targets.",
+      "options": [
+        { "label": "Issue an urgent public warning", "tone": "ok", "trust": 0.5, "nextCard": "1_8_bureaucrat_action" },
+        { "label": "Pressure platforms to flag suspicious replies", "nextCard": "1_8_bureaucrat_action" }
+      ]
+    },
+    {
+      "id": "1_8_bureaucrat_action",
+      "title": "Making the Response Work",
+      "image": "scene.svg",
+      "imageAlt": "A consumer-protection team coordinating a scam response.",
+      "body": "A warning only helps if people see it at the moment they are vulnerable. Your team must decide how to turn the policy response into practical protection.",
+      "options": [
+        { "label": "Publish a verification checklist for pet owners", "tone": "ok", "trust": 0.5, "nextCard": "1_9_summary" },
+        { "label": "Coordinate rapid takedown reports with platforms", "tone": "ok", "nextCard": "1_9_summary" }
+      ]
+    },
+    {
+      "id": "1_9_summary",
+      "title": "Incident Summary",
+      "perspective": "summary",
+      "image": "scene.svg",
+      "imageAlt": "A safe dog at home beside scam reports.",
+      "body": "A believable image and an urgent deadline turned grief into pressure. Independent verification can protect one person; clear warnings and platform response can protect many more.",
+      "options": [
+        { "label": "Continue to the next incident", "nextScene": "02-fake-evidence-court" },
+        { "label": "Read case analysis", "analysis": true },
+        { "label": "View the actual incident", "href": "https://incidentdatabase.ai/cite/1478" }
+      ]
+    }
+  ]
+}

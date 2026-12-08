@@ -1,0 +1,111 @@
+{
+  "id": "05-voice-clone-scam",
+  "title": "AI Voice Clone Kidnapping Scam",
+  "tags": ["Urgency Scam", "Financial Loss", "Voice Cloning"],
+  "analysisFile": "voice-clone-scam-flowchart.md",
+  "analysisTextFile": "case-analysis.md",
+  "cards": [
+    {
+      "id": "1_scene",
+      "title": "Your Grandmother Gets a Call",
+      "image": "scene.svg",
+      "imageAlt": "A worried grandmother holding a phone.",
+      "body": "Your grandmother answers a panicked call from someone who sounds exactly like her granddaughter. She says she has been in an accident.",
+      "options": [
+        { "label": "Listen to the caller", "nextCard": "1_2_scene" },
+        { "label": "Ask where her granddaughter is", "tone": "ok", "nextCard": "1_2_scene" }
+      ]
+    },
+    {
+      "id": "1_2_scene",
+      "title": "A Demand for $13,000",
+      "image": "scene.svg",
+      "imageAlt": "A phone call beside banking paperwork.",
+      "body": "Another caller takes over and demands $13,000 or her granddaughter will get hurt. They insist your grandmother cannot hang up and start directing her toward banks and wire transfers.",
+      "options": [
+        { "label": "Stay on the line", "nextCard": "1_3_pressure" },
+        { "label": "Ask for a detail only her granddaughter would know", "tone": "ok", "nextCard": "1_3_pressure" }
+      ]
+    },
+    {
+      "id": "1_3_pressure",
+      "title": "Hours of Pressure",
+      "image": "scene.svg",
+      "imageAlt": "A long phone call beside a clock.",
+      "body": "The callers keep her engaged, repeating the threat whenever she hesitates. The longer she stays connected, the less room she has to check whether her granddaughter is safe.",
+      "options": [
+        { "label": "Decide what to do", "nextCard": "1_4_response" },
+        { "label": "Text a family member for a quiet check-in", "tone": "ok", "nextCard": "1_4_response" }
+      ]
+    },
+    {
+      "id": "1_4_response",
+      "title": "Urgency Is the Trap",
+      "image": "scene.svg",
+      "imageAlt": "A bank transfer screen on a phone.",
+      "body": "The voice sounds real and the threat feels immediate. She has to break the pressure long enough to independently verify that her granddaughter is safe.",
+      "options": [
+        { "label": "Transfer the funds", "tone": "risk", "nextCard": "1_5_aftermath" },
+        { "label": "Call her granddaughter directly", "tone": "ok", "trust": 0.5, "nextCard": "1_5_aftermath" },
+        { "label": "Pause, hang up, and ask for help", "tone": "ok", "trust": 0.5, "nextCard": "1_5_aftermath" }
+      ]
+    },
+    {
+      "id": "1_5_aftermath",
+      "title": "The Call Can Last for Hours",
+      "image": "scene.svg",
+      "imageAlt": "A long call log on a phone.",
+      "body": "These scams can keep people engaged for up to 30 hours. The essential safety move is simple but hard under pressure: independently verify a loved one's safety before sending money.",
+      "options": [
+        { "label": "Report the call", "tone": "ok", "nextCard": "1_6_reports" },
+        { "label": "Tell family and friends what happened", "nextCard": "1_6_reports" }
+      ]
+    },
+    {
+      "id": "1_6_reports",
+      "title": "More People Are Reporting It",
+      "image": "scene.svg",
+      "imageAlt": "Fraud reports being collected on a computer.",
+      "body": "Reports show a rising pattern of AI voice-clone fraud targeting older adults, including grandparents worried about their families. Individual reports reveal a broader public-safety problem.",
+      "options": [
+        { "label": "Add your report to the fraud data", "tone": "ok", "nextCard": "1_7_bureaucrat" },
+        { "label": "Move to the fraud response", "nextCard": "1_7_bureaucrat" }
+      ]
+    },
+    {
+      "id": "1_7_bureaucrat",
+      "title": "Where Should Resources Go?",
+      "image": "scene.svg",
+      "imageAlt": "Fraud investigators reviewing reports.",
+      "body": "You are allocating limited anti-fraud resources. You can focus on broad public awareness and verification habits, or on investigating individual cases and networks.",
+      "options": [
+        { "label": "Fund public awareness and verification habits", "tone": "ok", "trust": 0.5, "nextCard": "1_8_bureaucrat_action" },
+        { "label": "Put more resources into fraud investigations", "nextCard": "1_8_bureaucrat_action" }
+      ]
+    },
+    {
+      "id": "1_8_bureaucrat_action",
+      "title": "Reaching People Before the Call",
+      "image": "scene.svg",
+      "imageAlt": "A public awareness team planning fraud prevention resources.",
+      "body": "Resources need to reach people before panic takes over. Your team decides how to make independent verification a familiar, practical habit for families and communities.",
+      "options": [
+        { "label": "Create simple call-verification campaigns", "tone": "ok", "trust": 0.5, "nextCard": "1_9_summary" },
+        { "label": "Partner with banks and community groups on warnings", "tone": "ok", "nextCard": "1_9_summary" }
+      ]
+    },
+    {
+      "id": "1_9_summary",
+      "title": "Incident Summary",
+      "perspective": "summary",
+      "image": "scene.svg",
+      "imageAlt": "A grandmother safely verifying an urgent call with her granddaughter.",
+      "body": "A cloned voice turns family familiarity into a pressure tactic. A pause, an independent call, and public preparation can interrupt the scam before money is sent.",
+      "options": [
+        { "label": "Continue to the conclusion", "nextScene": "06-The-End-Screen" },
+        { "label": "Read case analysis", "analysis": true },
+        { "label": "View the actual incident", "href": "https://incidentdatabase.ai/cite/1482" }
+      ]
+    }
+  ]
+}

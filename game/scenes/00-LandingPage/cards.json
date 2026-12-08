@@ -1,0 +1,20 @@
+{
+  "id": "00-LandingPage",
+  "title": "Landing Page",
+  "kicker": "Six incidents. Two points of view.",
+  "tags": [],
+  "cards": [
+    {
+      "id": "1_scene",
+      "perspective": "landing",
+      "perspectiveLabel": "Interactive prototype",
+      "title": "Trustworthy AI",
+      "image": "scene.svg",
+      "imageAlt": "Landing page.",
+      "body": "Experience the human impact of an AI incident, then step into a public-system role and decide how to protect the next person.",
+      "options": [
+        { "label": "Begin", "primary": true, "nextScene": "air-canada-bereavement-fare" }
+      ]
+    }
+  ]
+}

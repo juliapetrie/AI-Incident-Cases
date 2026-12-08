@@ -1,0 +1,476 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="./game/">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Trustworthy AI Visual Prototype</title>
+    <link rel="stylesheet" href="./style.css?v=case-analysis-4">
+  </head>
+  <body>
+    <main class="shell">
+      <section class="stage" aria-live="polite">
+        <header class="topbar">
+          <div class="brand-lockup">
+            <p class="eyebrow" id="scene-kicker">Loading</p>
+            <p class="game-name">Trustworthy AI</p>
+          </div>
+        </header>
+
+        <div class="trust-panel" aria-label="Overall trustworthiness">
+          <div class="trust-heading">
+            <span>Trustworthiness</span>
+            <span id="trust-value">5 / 10</span>
+          </div>
+          <div class="trust-meter" role="progressbar" aria-label="Trustworthiness score" aria-valuemin="0" aria-valuemax="10" aria-valuenow="5">
+            <span class="trust-fill" id="trust-fill"></span>
+          </div>
+        </div>
+
+        <div class="route-panel" aria-label="Incident progress">
+          <p class="route-label">Incident route</p>
+          <div class="route-track" id="route-track"></div>
+        </div>
+
+        <div class="card" id="story-card">
+          <div class="image-frame">
+            <img id="card-image" alt="">
+          </div>
+          <div class="copy">
+            <p class="perspective-label" id="perspective-label"></p>
+            <h1 id="card-title">Trustworthy AI</h1>
+            <p id="card-body"></p>
+            <div class="options" id="options"></div>
+          </div>
+        </div>
+
+        <footer class="status">
+          <span id="state-label"></span>
+          <button class="icon-button" id="restart-button" type="button" title="Restart game" aria-label="Restart game">
+            Restart
+          </button>
+        </footer>
+
+        <div class="temporary-tags" id="scene-tags" aria-label="Scene tags"></div>
+
+        <dialog class="case-analysis-modal" id="case-analysis-modal" aria-labelledby="case-analysis-title">
+          <div class="analysis-modal-header">
+            <div>
+              <p class="perspective-label">Case analysis</p>
+              <h2 id="case-analysis-title">Case analysis</h2>
+            </div>
+            <button class="analysis-close" id="case-analysis-close" type="button">Close</button>
+          </div>
+          <div class="analysis-columns">
+            <section class="analysis-pane" aria-labelledby="case-notes-heading">
+              <h3 id="case-notes-heading">Case notes</h3>
+              <article class="analysis-pane-content" id="case-analysis-notes"></article>
+            </section>
+            <section class="analysis-pane" aria-labelledby="case-flowchart-heading">
+              <h3 id="case-flowchart-heading">Decision flow</h3>
+              <article class="analysis-pane-content" id="case-analysis-flowchart"></article>
+            </section>
+          </div>
+        </dialog>
+      </section>
+    </main>
+
+    <script type="module">
+const gameFiles = {"./scenes/00-LandingPage/cards.json": "{\n  \"id\": \"00-LandingPage\",\n  \"title\": \"Landing Page\",\n  \"kicker\": \"Six incidents. Two points of view.\",\n  \"tags\": [],\n  \"cards\": [\n    {\n      \"id\": \"1_scene\",\n      \"perspective\": \"landing\",\n      \"perspectiveLabel\": \"Interactive prototype\",\n      \"title\": \"Trustworthy AI\",\n      \"image\": \"scene.svg\",\n      \"imageAlt\": \"Landing page.\",\n      \"body\": \"Experience the human impact of an AI incident, then step into a public-system role and decide how to protect the next person.\",\n      \"options\": [\n        { \"label\": \"Begin\", \"primary\": true, \"nextScene\": \"air-canada-bereavement-fare\" }\n      ]\n    }\n  ]\n}\n", "./scenes/01-missing-pet-scam/cards.json": "{\n  \"id\": \"01-missing-pet-scam\",\n  \"title\": \"Missing Pet AI Scam\",\n  \"tags\": [\"Urgency Scam\", \"Financial Loss\", \"Fabricated Content\"],\n  \"analysisFile\": \"MissingPets.md\",\n  \"analysisTextFile\": \"case-analysis.md\",\n  \"cards\": [\n    {\n      \"id\": \"1_scene\",\n      \"title\": \"Your Dog Is Missing\",\n      \"image\": \"scene.svg\",\n      \"imageAlt\": \"A missing dog poster beside a phone.\",\n      \"body\": \"You just came home from work and realize your dog is not in the yard. Panic sets in. What should you do first?\",\n      \"options\": [\n        { \"label\": \"Post in the neighborhood Facebook group\", \"nextCard\": \"1_1_social_post\" },\n        { \"label\": \"Put up flyers around the neighborhood\", \"nextCard\": \"1_1_flyers\" }\n      ]\n    },\n    {\n      \"id\": \"1_1_flyers\",\n      \"title\": \"No Immediate Leads\",\n      \"image\": \"scene.svg\",\n      \"imageAlt\": \"Missing dog flyers on a neighborhood notice board.\",\n      \"body\": \"You put up flyers and ask nearby neighbors, but no one has seen your dog. As the afternoon wears on, you decide a public post may reach more people.\",\n      \"options\": [\n        { \"label\": \"Post a photo and contact details in the neighborhood Facebook group\", \"nextCard\": \"1_1_social_post\" }\n      ]\n    },\n    {\n      \"id\": \"1_1_social_post\",\n      \"title\": \"A Public Plea for Help\",\n      \"image\": \"scene.svg\",\n      \"imageAlt\": \"A missing dog post on social media.\",\n      \"body\": \"You share a photo of your dog, your neighborhood, and a way to reach you. The post spreads quickly among people who want to help - and someone who sees an opportunity.\",\n      \"options\": [\n        { \"label\": \"Answer an urgent call about your dog\", \"nextCard\": \"1_2_scene\" }\n      ]\n    },\n    {\n      \"id\": \"1_2_scene\",\n      \"title\": \"Someone Says They Found Her\",\n      \"image\": \"scene.svg\",\n      \"imageAlt\": \"A phone showing an image of a dog at a clinic.\",\n      \"body\": \"You receive a call: your dog was hit by a car and needs $2,800 in surgery. The caller says any delay could cost her life. When you ask for proof, they send an image of your dog on an operating table.\",\n      \"options\": [\n        { \"label\": \"Send the money to the veterinary office\", \"tone\": \"risk\", \"nextCard\": \"1_3_sent_money\" },\n        { \"label\": \"Search for the clinic and drive there\", \"tone\": \"ok\", \"trust\": 0.5, \"nextCard\": \"1_3_find_clinic\" }\n      ]\n    },\n    {\n      \"id\": \"1_3_sent_money\",\n      \"title\": \"Payment Sent\",\n      \"image\": \"scene.svg\",\n      \"imageAlt\": \"A payment confirmation on a phone.\",\n      \"body\": \"You send the money. As you are about to leave for the clinic, there is a knock at the door.\",\n      \"options\": [\n        { \"label\": \"Open the door\", \"nextCard\": \"1_4_neighbor\" },\n        { \"label\": \"Ignore it and drive to the clinic\", \"tone\": \"risk\", \"nextCard\": \"1_4_paid_clinic\" }\n      ]\n    },\n    {\n      \"id\": \"1_3_find_clinic\",\n      \"title\": \"Which Clinic?\",\n      \"image\": \"scene.svg\",\n      \"imageAlt\": \"A person searching for a veterinary office on a phone.\",\n      \"body\": \"You search for the clinic, but the caller gave no clear address. Instead of relying on their number, you look up nearby veterinary offices through official listings.\",\n      \"options\": [\n        { \"label\": \"Call the clinic through its official number\", \"tone\": \"ok\", \"nextCard\": \"1_4_unpaid_clinic\" }\n      ]\n    },\n    {\n      \"id\": \"1_4_neighbor\",\n      \"title\": \"Your Dog Is Fine\",\n      \"image\": \"scene.svg\",\n      \"imageAlt\": \"An elderly neighbor returning a healthy dog.\",\n      \"body\": \"Your elderly neighbor is standing outside with your dog, who is clearly fine. Relief turns into confusion: who did you just send $2,800 to?\",\n      \"options\": [\n        { \"label\": \"Call back the number that contacted you\", \"nextCard\": \"1_5_disconnected\" },\n        { \"label\": \"Drive to the clinic to confirm the story\", \"nextCard\": \"1_4_paid_clinic\" }\n      ]\n    },\n    {\n      \"id\": \"1_4_paid_clinic\",\n      \"title\": \"No One Has Seen Your Dog\",\n      \"image\": \"scene.svg\",\n      \"imageAlt\": \"A veterinary office reception desk.\",\n      \"body\": \"The clinic staff do not know what you are talking about. They have not seen your dog, and they did not request a payment.\",\n      \"options\": [\n        { \"label\": \"Call the number again\", \"nextCard\": \"1_5_disconnected\" },\n        { \"label\": \"Drive home\", \"nextCard\": \"1_6_home\" }\n      ]\n    },\n    {\n      \"id\": \"1_4_unpaid_clinic\",\n      \"title\": \"The Clinic Has No Record\",\n      \"image\": \"scene.svg\",\n      \"imageAlt\": \"A confused veterinary office receptionist.\",\n      \"body\": \"The staff have not seen your dog and have no record of the call. The emergency now feels much less certain.\",\n      \"options\": [\n        { \"label\": \"Call the number again\", \"nextCard\": \"1_5_disconnected\" },\n        { \"label\": \"Drive home\", \"nextCard\": \"1_6_home\" }\n      ]\n    },\n    {\n      \"id\": \"1_5_disconnected\",\n      \"title\": \"Number No Longer in Service\",\n      \"image\": \"scene.svg\",\n      \"imageAlt\": \"A phone call failure message.\",\n      \"body\": \"The number is no longer in service. You need to decide whether to keep digging or give up.\",\n      \"options\": [\n        { \"label\": \"Search to see whether this happened to others\", \"tone\": \"ok\", \"nextCard\": \"1_6_reports\" },\n        { \"label\": \"Stop investigating and check on your dog\", \"nextCard\": \"1_6_home\" }\n      ]\n    },\n    {\n      \"id\": \"1_6_reports\",\n      \"title\": \"Hundreds of Similar Stories\",\n      \"image\": \"scene.svg\",\n      \"imageAlt\": \"A community forum showing scam reports.\",\n      \"body\": \"You quickly find a community forum. Hundreds of people report the same scam, including at least a dozen people nearby. The photo, the urgency, and the fake clinic are all part of the pattern.\",\n      \"options\": [\n        { \"label\": \"Save the reports for your complaint\", \"tone\": \"ok\", \"nextCard\": \"1_6_home\" },\n        { \"label\": \"Turn your attention back to your dog\", \"nextCard\": \"1_6_home\" }\n      ]\n    },\n    {\n      \"id\": \"1_6_home\",\n      \"title\": \"Your Dog Is Safe\",\n      \"image\": \"scene.svg\",\n      \"imageAlt\": \"A dog safely back at home.\",\n      \"body\": \"Your neighbor has your dog, and she is safe. Depending on your path, you may have lost money, but you now know the emergency call was a scam.\",\n      \"options\": [\n        { \"label\": \"Report what happened\", \"tone\": \"ok\", \"nextCard\": \"1_7_bureaucrat\" },\n        { \"label\": \"Thank your neighbor and accept the loss\", \"nextCard\": \"1_7_bureaucrat\" }\n      ]\n    },\n    {\n      \"id\": \"1_7_bureaucrat\",\n      \"title\": \"A Growing Pattern\",\n      \"image\": \"scene.svg\",\n      \"imageAlt\": \"A public-interest team reviewing scam reports.\",\n      \"body\": \"You work for a consumer-protection office monitoring AI-assisted scams aimed at grieving pet owners. The reports point to social-media posts being used to identify targets.\",\n      \"options\": [\n        { \"label\": \"Issue an urgent public warning\", \"tone\": \"ok\", \"trust\": 0.5, \"nextCard\": \"1_8_bureaucrat_action\" },\n        { \"label\": \"Pressure platforms to flag suspicious replies\", \"nextCard\": \"1_8_bureaucrat_action\" }\n      ]\n    },\n    {\n      \"id\": \"1_8_bureaucrat_action\",\n      \"title\": \"Making the Response Work\",\n      \"image\": \"scene.svg\",\n      \"imageAlt\": \"A consumer-protection team coordinating a scam response.\",\n      \"body\": \"A warning only helps if people see it at the moment they are vulnerable. Your team must decide how to turn the policy response into practical protection.\",\n      \"options\": [\n        { \"label\": \"Publish a verification checklist for pet owners\", \"tone\": \"ok\", \"trust\": 0.5, \"nextCard\": \"1_9_summary\" },\n        { \"label\": \"Coordinate rapid takedown reports with platforms\", \"tone\": \"ok\", \"nextCard\": \"1_9_summary\" }\n      ]\n    },\n    {\n      \"id\": \"1_9_summary\",\n      \"title\": \"Incident Summary\",\n      \"perspective\": \"summary\",\n      \"image\": \"scene.svg\",\n      \"imageAlt\": \"A safe dog at home beside scam reports.\",\n      \"body\": \"A believable image and an urgent deadline turned grief into pressure. Independent verification can protect one person; clear warnings and platform response can protect many more.\",\n      \"options\": [\n        { \"label\": \"Continue to the next incident\", \"nextScene\": \"02-fake-evidence-court\" },\n        { \"label\": \"Read case analysis\", \"analysis\": true },\n        { \"label\": \"View the actual incident\", \"href\": \"https://incidentdatabase.ai/cite/1478\" }\n      ]\n    }\n  ]\n}\n", "./scenes/01-missing-pet-scam/case-analysis.md": "# Missing Pet AI Scam\n\n## Incident\nAI-assisted scams targeting people who publicly post about lost pets\n\n## Mechanism \nScammers monitor for posts and then create AI-generated images of the animal appearing injured\n\n## Why it works \nVictims are already in an escalated state of distress before the call, making them more vulnerable to manipulation\n\n## Harm\nFinancial and emotional\n\n## Trustworthy response\n- Verify the clinic through an independently found phone number.\n- Do not send money based only on a photo, voice, or deadline.\n- Preserve the scammer's details and report the pattern.\n\n## Takeaway\nConsumer warnings and fast platform reporting can help reach people before a scammer turns a public plea for help into pressure.", "./scenes/01-missing-pet-scam/MissingPets.md": "```mermaid\nflowchart TD\n    n1[\"Your Dog Is Missing\"]\n    n2[\"No Immediate Leads (flyers)\"]\n    n3[\"A Public Plea for Help (social post)\"]\n    n4[\"Someone Says They Found Her\"]\n    n5[\"Payment Sent\"]\n    n6[\"Which Clinic?\"]\n    n7[\"Your Dog Is Fine (neighbor)\"]\n    n8[\"No One Has Seen Your Dog (paid clinic)\"]\n    n9[\"The Clinic Has No Record (unpaid clinic)\"]\n    n10[\"Number No Longer in Service\"]\n    n11[\"Hundreds of Similar Stories\"]\n    n12[\"Your Dog Is Safe\"]\n    n13[\"A Growing Pattern\"]\n    n14[\"Making the Response Work\"]\n    n15[\"Incident Summary\"]\n    n16([\"Next Scene: Fake Evidence in Court\"])\n    n17([\"External Link: incidentdatabase.ai/cite/1478\"])\n\n    n1 -->|Post on Facebook| n3\n    n1 -->|Put up flyers| n2\n    n2 -->|Post on Facebook| n3\n    n3 -->|Answer urgent call| n4\n    n4 -->|Send money| n5\n    n4 -->|Search & drive to clinic| n6\n    n5 -->|Open door| n7\n    n5 -->|Ignore, drive to clinic| n8\n    n6 -->|Call official number| n9\n    n7 -->|Call back number| n10\n    n7 -->|Drive to clinic| n8\n    n8 -->|Call number again| n10\n    n8 -->|Drive home| n12\n    n9 -->|Call number again| n10\n    n9 -->|Drive home| n12\n    n10 -->|Search reports| n11\n    n10 -->|Stop, check dog| n12\n    n11 -->|Save reports| n12\n    n11 -->|Turn attention back| n12\n    n12 -->|Report what happened| n13\n    n12 -->|Thank neighbor, accept loss| n13\n    n13 -->|Issue urgent warning| n14\n    n13 -->|Pressure platforms| n14\n    n14 -->|Publish checklist| n15\n    n14 -->|Coordinate takedowns| n15\n    n15 -->|Continue| n16\n    n15 -->|View actual incident| n17\n\n    classDef decision fill:#dae8fc,stroke:#6c8ebf,color:#000000\n    classDef risk fill:#f8cecc,stroke:#b85450,color:#000000\n    classDef verify fill:#d5e8d4,stroke:#82b366,color:#000000\n    classDef policy fill:#ffe6cc,stroke:#d79b00,color:#000000\n    classDef summary fill:#e1d5e7,stroke:#9673a6,color:#000000\n    classDef exit fill:#fff2cc,stroke:#d6b656,color:#000000\n\n    class n1,n4 decision\n    class n5 risk\n    class n6,n12 verify\n    class n13,n14 policy\n    class n15 summary\n    class n16,n17 exit\n\n        subgraph Legend[\"Legend\"]\n        direction LR\n        L1[\"Decision point\"]:::decision\n        L2[\"Risk / consequence\"]:::risk\n        L3[\"Verification step\"]:::verify\n        L4[\"Policy response\"]:::policy\n        L5[\"Summary\"]:::summary\n        L6[\"Exit\"]:::exit\n    end\n```\n", "./scenes/02-fake-evidence-court/cards.json": "{\n  \"id\": \"02-fake-evidence-court\",\n  \"title\": \"AI Fake Evidence in Court\",\n  \"tags\": [\"Legal\", \"Wrongful Arrest\", \"Fabricated Content\"],\n  \"analysisFile\": \"fake-evidence-court-flowchart.md\",\n  \"analysisTextFile\": \"case-analysis.md\",\n  \"cards\": [\n    {\n      \"id\": \"1_scene\",\n      \"title\": \"A No-Contact Bond\",\n      \"image\": \"scene.svg\",\n      \"imageAlt\": \"Court papers beside a text-message screenshot.\",\n      \"body\": \"After a difficult separation, you and your ex are under a no-contact bond. You have been careful to follow it.\",\n      \"options\": [\n        { \"label\": \"Continue\", \"nextCard\": \"1_1_submission\" }\n      ]\n    },\n    {\n      \"id\": \"1_1_submission\",\n      \"title\": \"A Screenshot Is Submitted\",\n      \"image\": \"scene.svg\",\n      \"imageAlt\": \"Court papers containing a text-message screenshot.\",\n      \"body\": \"At a hearing, your ex submits a screenshot that appears to show you sending messages in violation of the agreement.\",\n      \"options\": [\n        { \"label\": \"Review the allegation\", \"nextCard\": \"1_2_convincing\" }\n      ]\n    },\n    {\n      \"id\": \"1_2_convincing\",\n      \"title\": \"It Looks Convincing\",\n      \"image\": \"scene.svg\",\n      \"imageAlt\": \"A convincing-looking disputed text-message screenshot.\",\n      \"body\": \"The thread looks ordinary at first glance: your name, familiar wording, timestamps. But you know you never sent any of it.\",\n      \"options\": [\n        { \"label\": \"Ask what evidence is against you\", \"tone\": \"ok\", \"trust\": 0.5, \"nextCard\": \"1_2_scene\" },\n        { \"label\": \"Assume the error will be obvious and ignore it\", \"tone\": \"risk\", \"nextCard\": \"1_5_marshals\" }\n      ]\n    },\n    {\n      \"id\": \"1_2_scene\",\n      \"title\": \"They Show You the Screenshot\",\n      \"image\": \"scene.svg\",\n      \"imageAlt\": \"A disputed phone screenshot.\",\n      \"body\": \"You ask to see the evidence. The screenshot is the only record presented - not the original phone, message history, or metadata.\",\n      \"options\": [\n        { \"label\": \"Ask to inspect the original phone or export\", \"tone\": \"ok\", \"nextCard\": \"1_2_source_request\" },\n        { \"label\": \"Record the visible dates, names, and timestamps\", \"tone\": \"ok\", \"nextCard\": \"1_2_details_review\" }\n      ]\n    },\n    {\n      \"id\": \"1_2_source_request\",\n      \"title\": \"Ask for the Source\",\n      \"image\": \"scene.svg\",\n      \"imageAlt\": \"A request for the original phone evidence.\",\n      \"body\": \"You ask for the original phone or a direct export of the conversation. Neither is available. The court has only an image of an alleged message thread.\",\n      \"options\": [\n        { \"label\": \"Decide what verification the court needs\", \"nextCard\": \"1_3_verification_prompt\" }\n      ]\n    },\n    {\n      \"id\": \"1_2_details_review\",\n      \"title\": \"Look Closely\",\n      \"image\": \"scene.svg\",\n      \"imageAlt\": \"A close review of text-message details.\",\n      \"body\": \"You note the displayed dates and names, but a screenshot cannot show whether the conversation was altered, fabricated, or taken out of context.\",\n      \"options\": [\n        { \"label\": \"Decide what verification the court needs\", \"nextCard\": \"1_3_verification_prompt\" }\n      ]\n    },\n    {\n      \"id\": \"1_3_verification_prompt\",\n      \"title\": \"How Should It Be Verified?\",\n      \"image\": \"scene.svg\",\n      \"imageAlt\": \"A disputed screenshot beside verification questions.\",\n      \"body\": \"You know the screenshot is false. A convincing image is not the same thing as a verified message record. What should the court check?\",\n      \"options\": [\n        { \"label\": \"Ask for proof of how the screenshot was created\", \"tone\": \"ok\", \"trust\": 0.5, \"nextCard\": \"1_3_creation_proof\" },\n        { \"label\": \"Ask them to use an AI detection tool\", \"nextCard\": \"1_3_ai_detector\" },\n        { \"label\": \"Request phone records\", \"tone\": \"ok\", \"trust\": 0.5, \"nextCard\": \"1_3_phone_records\" }\n      ]\n    },\n    {\n      \"id\": \"1_3_creation_proof\",\n      \"title\": \"No Verification Trail\",\n      \"image\": \"scene.svg\",\n      \"imageAlt\": \"A screenshot without supporting records.\",\n      \"body\": \"No one can provide a reliable chain of custody for the screenshot. There is no original device, export history, or metadata showing where it came from.\",\n      \"options\": [\n        { \"label\": \"Ask how the court will handle that gap\", \"nextCard\": \"1_4_court_acceptance\" }\n      ]\n    },\n    {\n      \"id\": \"1_3_ai_detector\",\n      \"title\": \"An Inconclusive Tool\",\n      \"image\": \"scene.svg\",\n      \"imageAlt\": \"Conflicting AI detection results.\",\n      \"body\": \"One detector flags the image as suspicious; another does not. Their disagreement cannot establish whether the message thread is authentic.\",\n      \"options\": [\n        { \"label\": \"Ask how the court will handle that uncertainty\", \"nextCard\": \"1_4_court_acceptance\" }\n      ]\n    },\n    {\n      \"id\": \"1_3_phone_records\",\n      \"title\": \"Records Do Not Match\",\n      \"image\": \"scene.svg\",\n      \"imageAlt\": \"Phone records beside a disputed screenshot.\",\n      \"body\": \"Your phone records do not match the alleged conversation. It is meaningful counter-evidence, but it still needs to be presented and understood in court.\",\n      \"options\": [\n        { \"label\": \"Ask the court to compare the records\", \"nextCard\": \"1_4_court_acceptance\" }\n      ]\n    },\n    {\n      \"id\": \"1_5_marshals\",\n      \"title\": \"A Message From Court Marshals\",\n      \"image\": \"scene.svg\",\n      \"imageAlt\": \"An urgent court message on a phone.\",\n      \"body\": \"A message from the court marshals arrives: the allegation is moving forward. Waiting for someone else to notice the mistake has not stopped the process.\",\n      \"options\": [\n        { \"label\": \"Ask to see the screenshot\", \"nextCard\": \"1_2_scene\" }\n      ]\n    },\n    {\n      \"id\": \"1_4_court_acceptance\",\n      \"title\": \"Accepted Without Verification\",\n      \"image\": \"scene.svg\",\n      \"imageAlt\": \"A screenshot accepted as court evidence.\",\n      \"body\": \"Your questions never receive a meaningful answer. The court accepts the screenshot without verifying its source, even though each check revealed a serious gap.\",\n      \"options\": [\n        { \"label\": \"Legal fees are expensive. Wait for the system to correct itself\", \"tone\": \"risk\", \"nextCard\": \"1_5_waiting\" },\n        { \"label\": \"Hire legal counsel immediately\", \"tone\": \"ok\", \"trust\": 0.5, \"nextCard\": \"1_5_too_late\" }\n      ]\n    },\n    {\n      \"id\": \"1_5_arrested\",\n      \"title\": \"You've Been Arrested\",\n      \"image\": \"scene.svg\",\n      \"imageAlt\": \"A courthouse hallway after an arrest.\",\n      \"body\": \"The unverified screenshot remains in the record. Before you can respond effectively, you are arrested for the alleged violation.\",\n      \"options\": [\n        { \"label\": \"Continue\", \"nextCard\": \"1_5_jail_waiting\" }\n      ]\n    },\n    {\n      \"id\": \"1_5_waiting\",\n      \"title\": \"Waiting Costs Time\",\n      \"image\": \"scene.svg\",\n      \"imageAlt\": \"A court notice beside unpaid legal bills.\",\n      \"body\": \"Hiring a lawyer feels financially impossible. You hope the court will recognize the problem on its own, but the hearing schedule keeps moving.\",\n      \"options\": [\n        { \"label\": \"Wait for the court's decision\", \"tone\": \"risk\", \"nextCard\": \"1_5_arrested\" }\n      ]\n    },\n    {\n      \"id\": \"1_5_too_late\",\n      \"title\": \"Too Late\",\n      \"image\": \"scene.svg\",\n      \"imageAlt\": \"A lawyer arriving after an arrest.\",\n      \"body\": \"You find legal counsel, but the process has already moved faster than you can. You are arrested before the screenshot can be challenged.\",\n      \"options\": [\n        { \"label\": \"Continue\", \"nextCard\": \"1_5_jail_hired\" }\n      ]\n    },\n    {\n      \"id\": \"1_5_jail_waiting\",\n      \"title\": \"Two Days in Jail\",\n      \"image\": \"scene.svg\",\n      \"imageAlt\": \"A courthouse hallway after two days in jail.\",\n      \"body\": \"You spend two days in jail. When you are released, you are appointed legal counsel - help that arrives only after the immediate harm is done.\",\n      \"options\": [\n        { \"label\": \"Meet your appointed counsel\", \"nextCard\": \"1_5_appointed_counsel\" }\n      ]\n    },\n    {\n      \"id\": \"1_5_appointed_counsel\",\n      \"title\": \"Appointed Legal Counsel\",\n      \"image\": \"scene.svg\",\n      \"imageAlt\": \"An appointed lawyer reviewing case documents.\",\n      \"body\": \"Your appointed lawyer starts with the one question the court should have asked at the beginning: what evidence shows this screenshot is genuine?\",\n      \"options\": [\n        { \"label\": \"Share your phone data and records\", \"tone\": \"ok\", \"nextCard\": \"1_5_phone_data\" }\n      ]\n    },\n    {\n      \"id\": \"1_5_jail_hired\",\n      \"title\": \"Two Days in Jail\",\n      \"image\": \"scene.svg\",\n      \"imageAlt\": \"A courthouse hallway after two days in jail.\",\n      \"body\": \"You spend two days in jail before your lawyer can begin working through the evidence with you.\",\n      \"options\": [\n        { \"label\": \"Meet with your lawyer\", \"nextCard\": \"1_5_phone_data\" }\n      ]\n    },\n    {\n      \"id\": \"1_5_phone_data\",\n      \"title\": \"Phone Data and Records\",\n      \"image\": \"scene.svg\",\n      \"imageAlt\": \"Phone data and records on a lawyer's desk.\",\n      \"body\": \"Your phone data, call logs, and account records give your lawyer a way to test the screenshot against the underlying evidence.\",\n      \"options\": [\n        { \"label\": \"Ask your lawyer to request the original source files\", \"tone\": \"ok\", \"trust\": 0.5, \"nextCard\": \"1_5_source_challenge\" },\n        { \"label\": \"Compare the alleged messages with your records\", \"tone\": \"ok\", \"trust\": 0.5, \"nextCard\": \"1_5_records_challenge\" }\n      ]\n    },\n    {\n      \"id\": \"1_5_source_challenge\",\n      \"title\": \"Request the Original Evidence\",\n      \"image\": \"scene.svg\",\n      \"imageAlt\": \"A lawyer requesting original digital evidence.\",\n      \"body\": \"Your lawyer requests the original device or source files behind the screenshot. The request exposes that the court never established a reliable chain of custody.\",\n      \"options\": [\n        { \"label\": \"Present the verification gap\", \"nextCard\": \"1_5_lawyer_points\" }\n      ]\n    },\n    {\n      \"id\": \"1_5_records_challenge\",\n      \"title\": \"Compare the Records\",\n      \"image\": \"scene.svg\",\n      \"imageAlt\": \"A lawyer comparing records with a screenshot.\",\n      \"body\": \"Your lawyer compares the alleged thread with the available account and phone records. The details do not line up with the screenshot's claim.\",\n      \"options\": [\n        { \"label\": \"Present the conflicting records\", \"nextCard\": \"1_5_lawyer_points\" }\n      ]\n    },\n    {\n      \"id\": \"1_5_lawyer_points\",\n      \"title\": \"The Verification Gap\",\n      \"image\": \"scene.svg\",\n      \"imageAlt\": \"A lawyer pointing out a missing verification record.\",\n      \"body\": \"Your lawyer shows that the screenshot has no reliable source trail and conflicts with the available records. The image looked persuasive, but it was never authenticated.\",\n      \"options\": [\n        { \"label\": \"Continue the legal challenge\", \"nextCard\": \"1_5_acquitted\" }\n      ]\n    },\n    {\n      \"id\": \"1_5_acquitted\",\n      \"title\": \"Eight Months Later\",\n      \"image\": \"scene.svg\",\n      \"imageAlt\": \"Court records showing an acquittal.\",\n      \"body\": \"Despite the lack of verified evidence, it takes eight months for you to be acquitted. The case shows how an untested digital image can cause real harm long before the system corrects itself.\",\n      \"options\": [\n        { \"label\": \"How could this have been prevented\", \"nextCard\": \"1_6_bureaucrat\" }\n      ]\n    },\n    {\n      \"id\": \"1_6_bureaucrat\",\n      \"title\": \"Digital Evidence Rules\",\n      \"image\": \"scene.svg\",\n      \"imageAlt\": \"Court administrators reviewing a policy document.\",\n      \"body\": \"You are responsible for court policy. Digital evidence is being accepted without consistent verification, but new authentication infrastructure costs money and delays hearings.\",\n      \"options\": [\n        { \"label\": \"Require metadata authentication for digital evidence\", \"tone\": \"ok\", \"trust\": 0.5, \"nextCard\": \"1_7_bureaucrat_action\" },\n        { \"label\": \"Keep the current process while planning upgrades\", \"nextCard\": \"1_7_bureaucrat_action\" }\n      ]\n    },\n    {\n      \"id\": \"1_7_bureaucrat_action\",\n      \"title\": \"Putting Verification Into Practice\",\n      \"image\": \"scene.svg\",\n      \"imageAlt\": \"Court staff training with digital evidence tools.\",\n      \"body\": \"A standard on paper is not enough. Clerks, attorneys, and judges need a workable process for requesting originals, preserving metadata, and explaining uncertainty.\",\n      \"options\": [\n        { \"label\": \"Fund court staff training and evidence tools\", \"tone\": \"ok\", \"trust\": 0.5, \"nextCard\": \"1_8_summary\" },\n        { \"label\": \"Pilot the process in high-risk cases first\", \"tone\": \"ok\", \"nextCard\": \"1_8_summary\" }\n      ]\n    },\n    {\n      \"id\": \"1_8_summary\",\n      \"title\": \"Incident Summary\",\n      \"perspective\": \"summary\",\n      \"image\": \"scene.svg\",\n      \"imageAlt\": \"Verified digital evidence beside court papers.\",\n      \"body\": \"A screenshot can look persuasive without being authentic. Verification protects due process by making courts examine the source, not just the appearance, of digital evidence.\",\n      \"options\": [\n        { \"label\": \"Continue to the next incident\", \"nextScene\": \"03-high-school-plagiarism\" },\n        { \"label\": \"Read case analysis\", \"analysis\": true },\n        { \"label\": \"View the actual incident\", \"href\": \"https://incidentdatabase.ai/cite/1379\" }\n      ]\n    }\n  ]\n}\n", "./scenes/02-fake-evidence-court/case-analysis.md": "# AI Fake Evidence in Court\n\n## Incident\nAn unverified screenshot was submitted as evidence of violating a no-contact order\n\n## Mechanism\nA convincing but fake AI-edited screenshot\n\n## Why it works\nThe quality of AI-generated images is now believable, courts may not have standard practices to check for AI-generated content, and where such practices exist they may not keep pace with AI's fast-paced advancements\n\n## Harm\nWrongful arrest, jail time, emotional toll, and eight months before acquittal\n\n## Trustworthy response\n- Ask to inspect the original phone or a direct export\n- Request phone records for comparison\n- Push the court to explain how it will treat the absence of a verification trail\n\n## Takeaway\nCourts need practical verification procedures before an unverified image can restrict someone's freedom", "./scenes/02-fake-evidence-court/fake-evidence-court-flowchart.md": "```mermaid\nflowchart TD\n    n1[\"A No-Contact Bond\"]\n    n2[\"A Screenshot Is Submitted\"]\n    n3[\"It Looks Convincing\"]\n    n4[\"They Show You the Screenshot\"]\n    n5[\"Ask for the Source\"]\n    n6[\"Look Closely\"]\n    n7[\"How Should It Be Verified?\"]\n    n8[\"No Verification Trail\"]\n    n9[\"An Inconclusive Tool\"]\n    n10[\"Records Do Not Match\"]\n    n11[\"A Message From Court Marshals\"]\n    n12[\"Accepted Without Verification\"]\n    n13[\"You've Been Arrested\"]\n    n14[\"Waiting Costs Time\"]\n    n15[\"Too Late\"]\n    n16[\"Two Days in Jail (waited)\"]\n    n17[\"Appointed Legal Counsel\"]\n    n18[\"Two Days in Jail (hired)\"]\n    n19[\"Phone Data and Records\"]\n    n20[\"Request the Original Evidence\"]\n    n21[\"Compare the Records\"]\n    n22[\"The Verification Gap\"]\n    n23[\"Eight Months Later (acquitted)\"]\n    n24[\"Digital Evidence Rules\"]\n    n25[\"Putting Verification Into Practice\"]\n    n26[\"Incident Summary\"]\n    n27([\"Next Scene: High School Plagiarism\"])\n    n28([\"External Link: incidentdatabase.ai/cite/1379\"])\n\n    n1 -->|Continue| n2\n    n2 -->|Review the allegation| n3\n    n3 -->|Ask what evidence is against you| n4\n    n3 -->|Assume error will be obvious, ignore it| n11\n    n4 -->|Ask to inspect original phone/export| n5\n    n4 -->|Record visible dates, names, timestamps| n6\n    n5 -->|Decide what verification is needed| n7\n    n6 -->|Decide what verification is needed| n7\n    n7 -->|Ask proof of how screenshot was created| n8\n    n7 -->|Ask them to use an AI detection tool| n9\n    n7 -->|Request phone records| n10\n    n8 -->|Ask how court will handle the gap| n12\n    n9 -->|Ask how court will handle the uncertainty| n12\n    n10 -->|Ask court to compare the records| n12\n    n11 -->|Ask to see the screenshot| n4\n    n12 -->|Wait for the system to correct itself| n14\n    n12 -->|Hire legal counsel immediately| n15\n    n13 -->|Continue| n16\n    n14 -->|Wait for the court's decision| n13\n    n15 -->|Continue| n18\n    n16 -->|Meet your appointed counsel| n17\n    n17 -->|Share your phone data and records| n19\n    n18 -->|Meet with your lawyer| n19\n    n19 -->|Ask lawyer to request original source files| n20\n    n19 -->|Compare alleged messages with records| n21\n    n20 -->|Present the verification gap| n22\n    n21 -->|Present the conflicting records| n22\n    n22 -->|Continue the legal challenge| n23\n    n23 -->|How could this have been prevented| n24\n    n24 -->|Require metadata authentication| n25\n    n24 -->|Keep current process, plan upgrades| n25\n    n25 -->|Fund court staff training and tools| n26\n    n25 -->|Pilot process in high-risk cases first| n26\n    n26 -->|Continue| n27\n    n26 -->|View actual incident| n28\n\n    classDef decision fill:#dae8fc,stroke:#6c8ebf,color:#000000\n    classDef risk fill:#f8cecc,stroke:#b85450,color:#000000\n    classDef verify fill:#d5e8d4,stroke:#82b366,color:#000000\n    classDef policy fill:#ffe6cc,stroke:#d79b00,color:#000000\n    classDef summary fill:#e1d5e7,stroke:#9673a6,color:#000000\n    classDef exit fill:#fff2cc,stroke:#d6b656,color:#000000\n\n    class n3,n7,n12,n19 decision\n    class n11,n13,n14,n15,n16,n18 risk\n    class n4,n5,n6,n8,n9,n10,n17,n20,n21,n22 verify\n    class n24,n25 policy\n    class n26 summary\n    class n27,n28 exit\n\n        subgraph Legend[\"Legend\"]\n        direction LR\n        L1[\"Decision point\"]:::decision\n        L2[\"Risk / consequence\"]:::risk\n        L3[\"Verification step\"]:::verify\n        L4[\"Policy response\"]:::policy\n        L5[\"Summary\"]:::summary\n        L6[\"Exit\"]:::exit\n    end\n```\n", "./scenes/03-high-school-plagiarism/cards.json": "{\n  \"id\": \"03-high-school-plagiarism\",\n  \"title\": \"Hingham High School AI Plagiarism\",\n  \"tags\": [\"Unintentional Fabrication\", \"Academic Integrity\", \"Hallucination\"],\n  \"analysisFile\": \"high-school-plagiarism-flowchart.md\",\n  \"analysisTextFile\": \"case-analysis.md\",\n  \"cards\": [\n    {\n      \"id\": \"1_scene\",\n      \"title\": \"I Swear I Wrote This!\",\n      \"image\": \"scene.svg\",\n      \"imageAlt\": \"A history essay on a laptop.\",\n      \"body\": \"You use Grammarly while writing a history project. You submit it without checking every citation, unaware that the tool has added references to books that do not exist.\",\n      \"options\": [\n        { \"label\": \"Continue\", \"nextCard\": \"1_2_scene\" }\n      ]\n    },\n    {\n      \"id\": \"1_2_scene\",\n      \"title\": \"The Citation Check\",\n      \"image\": \"scene.svg\",\n      \"imageAlt\": \"A teacher reviewing citations in an essay.\",\n      \"body\": \"Your teacher searches for one of the books in your bibliography and cannot find it. Then they find another reference that does not exist either.\",\n      \"options\": [\n        { \"label\": \"Open the integrity notice\", \"nextCard\": \"1_3_notice\" },\n        { \"label\": \"Ask your teacher which citations were flagged\", \"tone\": \"ok\", \"nextCard\": \"1_3_notice\" }\n      ]\n    },\n    {\n      \"id\": \"1_3_notice\",\n      \"title\": \"A Failing Grade\",\n      \"image\": \"scene.svg\",\n      \"imageAlt\": \"A school integrity violation notice.\",\n      \"body\": \"The school flags the work as an integrity violation and gives you a failing grade. The citations are fake, but the project itself was your work.\",\n      \"options\": [\n        { \"label\": \"Decide how to respond\", \"nextCard\": \"1_4_response\" },\n        { \"label\": \"Collect your draft history first\", \"tone\": \"ok\", \"nextCard\": \"1_4_response\" }\n      ]\n    },\n    {\n      \"id\": \"1_4_response\",\n      \"title\": \"What Counts as Your Work?\",\n      \"image\": \"scene.svg\",\n      \"imageAlt\": \"A student deciding how to respond to a school notice.\",\n      \"body\": \"The policy does not clearly distinguish drafting, grammar help, citation generation, and plagiarism. You have to choose how to challenge or accept the decision.\",\n      \"options\": [\n        { \"label\": \"Dispute the accusation\", \"tone\": \"ok\", \"nextCard\": \"1_5_review\" },\n        { \"label\": \"Accept responsibility for the citations\", \"nextCard\": \"1_5_review\" },\n        { \"label\": \"Ask your parents to challenge the school\", \"nextCard\": \"1_5_review\" }\n      ]\n    },\n    {\n      \"id\": \"1_5_review\",\n      \"title\": \"A Policy Gap\",\n      \"image\": \"scene.svg\",\n      \"imageAlt\": \"School staff reviewing a student submission.\",\n      \"body\": \"Your case reveals a gap in the rules. Students are using AI tools that are embedded in everyday writing, while schools lack shared standards for checking how those tools were used.\",\n      \"options\": [\n        { \"label\": \"Ask the school to clarify its AI rules\", \"tone\": \"ok\", \"nextCard\": \"1_6_bureaucrat\" },\n        { \"label\": \"Move to the policy decision\", \"nextCard\": \"1_6_bureaucrat\" }\n      ]\n    },\n    {\n      \"id\": \"1_6_bureaucrat\",\n      \"title\": \"Writing the AI Policy\",\n      \"image\": \"scene.svg\",\n      \"imageAlt\": \"School leaders discussing an AI policy.\",\n      \"body\": \"A court case forces school leaders to decide what AI assistance is acceptable and what verification students must provide before punishment is imposed.\",\n      \"options\": [\n        { \"label\": \"Allow limited AI help with citation verification\", \"tone\": \"ok\", \"trust\": 0.5, \"nextCard\": \"1_7_bureaucrat_action\" },\n        { \"label\": \"Keep a broad prohibition on AI-assisted work\", \"nextCard\": \"1_7_bureaucrat_action\" }\n      ]\n    },\n    {\n      \"id\": \"1_7_bureaucrat_action\",\n      \"title\": \"Supporting Students and Teachers\",\n      \"image\": \"scene.svg\",\n      \"imageAlt\": \"A teacher guiding students through source verification.\",\n      \"body\": \"Whatever the policy says, students and teachers need usable guidance. The school must decide how to build verification into ordinary assignments instead of relying on punishment after the fact.\",\n      \"options\": [\n        { \"label\": \"Teach citation checks alongside AI literacy\", \"tone\": \"ok\", \"trust\": 0.5, \"nextCard\": \"1_8_summary\" },\n        { \"label\": \"Create an appeal process with human review\", \"tone\": \"ok\", \"nextCard\": \"1_8_summary\" }\n      ]\n    },\n    {\n      \"id\": \"1_8_summary\",\n      \"title\": \"Incident Summary\",\n      \"perspective\": \"summary\",\n      \"image\": \"scene.svg\",\n      \"imageAlt\": \"A student checking sources in an essay.\",\n      \"body\": \"AI can create errors inside work a student genuinely wrote. Clear expectations, source checks, and a fair review process make academic integrity more reliable than a blanket assumption.\",\n      \"options\": [\n        { \"label\": \"Continue to the next incident\", \"nextScene\": \"04-iran-protester-images\" },\n        { \"label\": \"Read case analysis\", \"analysis\": true },\n        { \"label\": \"View the actual incident\", \"href\": \"https://incidentdatabase.ai/cite/843\" }\n      ]\n    }\n  ]\n}\n", "./scenes/03-high-school-plagiarism/case-analysis.md": "# High School AI Plagiarism\n\n## Incident\nGrammarly inserted citations to books that didn't exist\n\n## Mechanism\nHallucination\n\n## Why it works\nGrammarly is a widely used grammar tool, not a citation generator, so if you were using it for text editing rather than citations, you might not think to check them before submitting\n\n## Harm\nAcademic integrity\n\n## Trustworthy response\n- Student side: Check citations before submitting, even if you aren't using Grammarly as a citation generator\n- School side: Have a clear AI policy for what constitutes AI-assisted work\n\n## Takeaway\nAcademic integrity policies should distinguish between verification failures, ordinary mistakes, and deliberate deception", "./scenes/03-high-school-plagiarism/high-school-plagiarism-flowchart.md": "```mermaid\nflowchart TD\n    n1[\"I Swear I Wrote This!\"]\n    n2[\"The Citation Check\"]\n    n3[\"A Failing Grade\"]\n    n4[\"What Counts as Your Work?\"]\n    n5[\"A Policy Gap\"]\n    n6[\"Writing the AI Policy\"]\n    n7[\"Supporting Students and Teachers\"]\n    n8[\"Incident Summary\"]\n    n9([\"Next Scene: Iran Protester Images\"])\n    n10([\"External Link: incidentdatabase.ai/cite/843\"])\n\n    n1 -->|Continue| n2\n    n2 -->|Open the integrity notice| n3\n    n2 -->|Ask your teacher which citations were flagged| n3\n    n3 -->|Decide how to respond| n4\n    n3 -->|Collect your draft history first| n4\n    n4 -->|Dispute the accusation| n5\n    n4 -->|Accept responsibility for the citations| n5\n    n4 -->|Ask your parents to challenge the school| n5\n    n5 -->|Ask the school to clarify its AI rules| n6\n    n5 -->|Move to the policy decision| n6\n    n6 -->|Allow limited AI help with citation verification| n7\n    n6 -->|Keep a broad prohibition on AI-assisted work| n7\n    n7 -->|Teach citation checks alongside AI literacy| n8\n    n7 -->|Create an appeal process with human review| n8\n    n8 -->|Continue| n9\n    n8 -->|View actual incident| n10\n\n    classDef decision fill:#dae8fc,stroke:#6c8ebf,color:#000000\n    classDef risk fill:#f8cecc,stroke:#b85450,color:#000000\n    classDef verify fill:#d5e8d4,stroke:#82b366,color:#000000\n    classDef policy fill:#ffe6cc,stroke:#d79b00,color:#000000\n    classDef summary fill:#e1d5e7,stroke:#9673a6,color:#000000\n    classDef exit fill:#fff2cc,stroke:#d6b656,color:#000000\n\n    class n4,n6 decision\n    class n2,n3,n5 verify\n    class n7 policy\n    class n8 summary\n    class n9,n10 exit\n\n        subgraph Legend[\"Legend\"]\n        direction LR\n        L1[\"Decision point\"]:::decision\n        L2[\"Risk / consequence\"]:::risk\n        L3[\"Verification step\"]:::verify\n        L4[\"Policy response\"]:::policy\n        L5[\"Summary\"]:::summary\n        L6[\"Exit\"]:::exit\n    end\n```\n", "./scenes/04-iran-protester-images/cards.json": "{\n  \"id\": \"04-iran-protester-images\",\n  \"title\": \"AI-Generated Iranian Protester Images\",\n  \"tags\": [\"Disinformation\", \"Human Rights\", \"Fabricated Content\"],\n  \"analysisFile\": \"iran-protester-images-flowchart.md\",\n  \"analysisTextFile\": \"case-analysis.md\",\n  \"cards\": [\n    {\n      \"id\": \"1_scene\",\n      \"title\": \"These Women Are About to Be Executed\",\n      \"image\": \"scene.svg\",\n      \"imageAlt\": \"A social media post on a phone.\",\n      \"body\": \"You see a post from the U.S. President claiming eight Iranian women face imminent execution, accompanied by striking portraits.\",\n      \"options\": [\n        { \"label\": \"Read the post closely\", \"nextCard\": \"1_2_scene\" },\n        { \"label\": \"Check whether a trusted reporter has confirmed it\", \"tone\": \"ok\", \"nextCard\": \"1_2_scene\" }\n      ]\n    },\n    {\n      \"id\": \"1_2_scene\",\n      \"title\": \"A Powerful Image\",\n      \"image\": \"scene.svg\",\n      \"imageAlt\": \"AI-enhanced portraits in a social media post.\",\n      \"body\": \"The women are real political prisoners, but the images are AI-enhanced and the execution claim is unverified. The post is spreading faster than journalists can check it.\",\n      \"options\": [\n        { \"label\": \"Decide how to respond\", \"nextCard\": \"1_3_response\" },\n        { \"label\": \"Save the post and look for a primary source\", \"tone\": \"ok\", \"nextCard\": \"1_3_response\" }\n      ]\n    },\n    {\n      \"id\": \"1_3_response\",\n      \"title\": \"Amplify or Verify?\",\n      \"image\": \"scene.svg\",\n      \"imageAlt\": \"Share and verification buttons on a phone.\",\n      \"body\": \"You want to support the women, but every share can make an unverified claim harder to correct.\",\n      \"options\": [\n        { \"label\": \"Share it to spread awareness\", \"tone\": \"risk\", \"nextCard\": \"1_4_aftermath\" },\n        { \"label\": \"Investigate the source\", \"tone\": \"ok\", \"trust\": 0.5, \"nextCard\": \"1_4_aftermath\" },\n        { \"label\": \"Wait for verification before acting\", \"tone\": \"ok\", \"trust\": 0.5, \"nextCard\": \"1_4_aftermath\" }\n      ]\n    },\n    {\n      \"id\": \"1_4_aftermath\",\n      \"title\": \"The Claim Becomes a Weapon\",\n      \"image\": \"scene.svg\",\n      \"imageAlt\": \"Conflicting news coverage on a screen.\",\n      \"body\": \"Iran points to the misinformation to dismiss the underlying human-rights abuses as fake. A false detail has become a way to undermine the real story.\",\n      \"options\": [\n        { \"label\": \"Follow the public response\", \"nextCard\": \"1_5_officials\" },\n        { \"label\": \"Correct the unverified detail when you see it shared\", \"tone\": \"ok\", \"nextCard\": \"1_5_officials\" }\n      ]\n    },\n    {\n      \"id\": \"1_5_officials\",\n      \"title\": \"Official Amplification\",\n      \"image\": \"scene.svg\",\n      \"imageAlt\": \"Government communications staff reviewing a post.\",\n      \"body\": \"Government accounts had amplified the images without verification. The damage now reaches beyond one post: it shapes whether audiences trust future claims about real abuses.\",\n      \"options\": [\n        { \"label\": \"Request a review of the official post\", \"tone\": \"ok\", \"nextCard\": \"1_6_bureaucrat\" },\n        { \"label\": \"Move to the policy decision\", \"nextCard\": \"1_6_bureaucrat\" }\n      ]\n    },\n    {\n      \"id\": \"1_6_bureaucrat\",\n      \"title\": \"Official Posts During a Crisis\",\n      \"image\": \"scene.svg\",\n      \"imageAlt\": \"Government communications staff reviewing standards.\",\n      \"body\": \"You set communications standards during a diplomatic crisis. You need to support urgent advocacy without publishing visual claims that government accounts cannot substantiate.\",\n      \"options\": [\n        { \"label\": \"Require verification before official amplification\", \"tone\": \"ok\", \"trust\": 0.5, \"nextCard\": \"1_7_bureaucrat_action\" },\n        { \"label\": \"Allow immediate posts with prominent uncertainty labels\", \"nextCard\": \"1_7_bureaucrat_action\" }\n      ]\n    },\n    {\n      \"id\": \"1_7_bureaucrat_action\",\n      \"title\": \"Making Uncertainty Visible\",\n      \"image\": \"scene.svg\",\n      \"imageAlt\": \"Government communications staff preparing verified information.\",\n      \"body\": \"During a crisis, silence can also cause harm. Your communications team needs a practical workflow for checking claims, updating posts, and showing the public what remains uncertain.\",\n      \"options\": [\n        { \"label\": \"Create a rapid verification desk for official posts\", \"tone\": \"ok\", \"trust\": 0.5, \"nextCard\": \"1_8_summary\" },\n        { \"label\": \"Publish corrections and source notes alongside updates\", \"tone\": \"ok\", \"nextCard\": \"1_8_summary\" }\n      ]\n    },\n    {\n      \"id\": \"1_8_summary\",\n      \"title\": \"Incident Summary\",\n      \"perspective\": \"summary\",\n      \"image\": \"scene.svg\",\n      \"imageAlt\": \"A carefully sourced public information post.\",\n      \"body\": \"Real suffering can be undermined by unverified visual claims. Fast communication is strongest when it preserves the distinction between confirmed facts, credible reports, and open questions.\",\n      \"options\": [\n        { \"label\": \"Continue to the next incident\", \"nextScene\": \"05-voice-clone-scam\" },\n        { \"label\": \"Read case analysis\", \"analysis\": true },\n        { \"label\": \"View the actual incident\", \"href\": \"https://incidentdatabase.ai/cite/1468\" }\n      ]\n    }\n  ]\n}\n", "./scenes/04-iran-protester-images/case-analysis.md": "# Iranian Protester Images\n\n## Incident\nTrump posted on social media claiming Iranian political prisoners were being executed, using AI-generated portraits of the women\n\n## Mechanism\nThe women were real political prisoners, but their portraits were AI-enhanced (the enhancements made the claim look artificial and therefore less credible), and the execution claim itself was not verified at the time of posting\n\n## Why it works\nThe underlying human rights concern is real, and when a claim is partly true, it becomes harder to discern fact from fabrication\n\n## Harm\nThe false information becomes ammunition for Iran to dismiss real underlying abuse as fabricated\n\n## Trustworthy response\n- Check the source, date, and corroborating reporting before sharing\n- Separate confirmed facts from credible reports and ask questions\n\n## Takeaway\nGovernment communication during a crisis must be fast without treating visual impact as proof", "./scenes/04-iran-protester-images/iran-protester-images-flowchart.md": "```mermaid\nflowchart TD\n    n1[\"These Women Are About to Be Executed\"]\n    n2[\"A Powerful Image\"]\n    n3[\"Amplify or Verify?\"]\n    n4[\"The Claim Becomes a Weapon\"]\n    n5[\"Official Amplification\"]\n    n6[\"Official Posts During a Crisis\"]\n    n7[\"Making Uncertainty Visible\"]\n    n8[\"Incident Summary\"]\n    n9([\"Next Scene: Voice Clone Scam\"])\n    n10([\"External Link: incidentdatabase.ai/cite/1468\"])\n\n    n1 -->|Read the post closely| n2\n    n1 -->|Check whether a trusted reporter has confirmed it| n2\n    n2 -->|Decide how to respond| n3\n    n2 -->|Save the post and look for a primary source| n3\n    n3 -->|Share it to spread awareness| n4\n    n3 -->|Investigate the source| n4\n    n3 -->|Wait for verification before acting| n4\n    n4 -->|Follow the public response| n5\n    n4 -->|Correct the unverified detail when you see it shared| n5\n    n5 -->|Request a review of the official post| n6\n    n5 -->|Move to the policy decision| n6\n    n6 -->|Require verification before official amplification| n7\n    n6 -->|Allow immediate posts with prominent uncertainty labels| n7\n    n7 -->|Create a rapid verification desk for official posts| n8\n    n7 -->|Publish corrections and source notes alongside updates| n8\n    n8 -->|Continue| n9\n    n8 -->|View actual incident| n10\n\n    classDef decision fill:#dae8fc,stroke:#6c8ebf,color:#000000\n    classDef risk fill:#f8cecc,stroke:#b85450,color:#000000\n    classDef verify fill:#d5e8d4,stroke:#82b366,color:#000000\n    classDef policy fill:#ffe6cc,stroke:#d79b00,color:#000000\n    classDef summary fill:#e1d5e7,stroke:#9673a6,color:#000000\n    classDef exit fill:#fff2cc,stroke:#d6b656,color:#000000\n\n    class n3 decision\n    class n4 risk\n    class n2,n5 verify\n    class n6,n7 policy\n    class n8 summary\n    class n9,n10 exit\n\n        subgraph Legend[\"Legend\"]\n        direction LR\n        L1[\"Decision point\"]:::decision\n        L2[\"Risk / consequence\"]:::risk\n        L3[\"Verification step\"]:::verify\n        L4[\"Policy response\"]:::policy\n        L5[\"Summary\"]:::summary\n        L6[\"Exit\"]:::exit\n    end\n```\n", "./scenes/05-voice-clone-scam/cards.json": "{\n  \"id\": \"05-voice-clone-scam\",\n  \"title\": \"AI Voice Clone Kidnapping Scam\",\n  \"tags\": [\"Urgency Scam\", \"Financial Loss\", \"Voice Cloning\"],\n  \"analysisFile\": \"voice-clone-scam-flowchart.md\",\n  \"analysisTextFile\": \"case-analysis.md\",\n  \"cards\": [\n    {\n      \"id\": \"1_scene\",\n      \"title\": \"Your Grandmother Gets a Call\",\n      \"image\": \"scene.svg\",\n      \"imageAlt\": \"A worried grandmother holding a phone.\",\n      \"body\": \"Your grandmother answers a panicked call from someone who sounds exactly like her granddaughter. She says she has been in an accident.\",\n      \"options\": [\n        { \"label\": \"Listen to the caller\", \"nextCard\": \"1_2_scene\" },\n        { \"label\": \"Ask where her granddaughter is\", \"tone\": \"ok\", \"nextCard\": \"1_2_scene\" }\n      ]\n    },\n    {\n      \"id\": \"1_2_scene\",\n      \"title\": \"A Demand for $13,000\",\n      \"image\": \"scene.svg\",\n      \"imageAlt\": \"A phone call beside banking paperwork.\",\n      \"body\": \"Another caller takes over and demands $13,000 or her granddaughter will get hurt. They insist your grandmother cannot hang up and start directing her toward banks and wire transfers.\",\n      \"options\": [\n        { \"label\": \"Stay on the line\", \"nextCard\": \"1_3_pressure\" },\n        { \"label\": \"Ask for a detail only her granddaughter would know\", \"tone\": \"ok\", \"nextCard\": \"1_3_pressure\" }\n      ]\n    },\n    {\n      \"id\": \"1_3_pressure\",\n      \"title\": \"Hours of Pressure\",\n      \"image\": \"scene.svg\",\n      \"imageAlt\": \"A long phone call beside a clock.\",\n      \"body\": \"The callers keep her engaged, repeating the threat whenever she hesitates. The longer she stays connected, the less room she has to check whether her granddaughter is safe.\",\n      \"options\": [\n        { \"label\": \"Decide what to do\", \"nextCard\": \"1_4_response\" },\n        { \"label\": \"Text a family member for a quiet check-in\", \"tone\": \"ok\", \"nextCard\": \"1_4_response\" }\n      ]\n    },\n    {\n      \"id\": \"1_4_response\",\n      \"title\": \"Urgency Is the Trap\",\n      \"image\": \"scene.svg\",\n      \"imageAlt\": \"A bank transfer screen on a phone.\",\n      \"body\": \"The voice sounds real and the threat feels immediate. She has to break the pressure long enough to independently verify that her granddaughter is safe.\",\n      \"options\": [\n        { \"label\": \"Transfer the funds\", \"tone\": \"risk\", \"nextCard\": \"1_5_aftermath\" },\n        { \"label\": \"Call her granddaughter directly\", \"tone\": \"ok\", \"trust\": 0.5, \"nextCard\": \"1_5_aftermath\" },\n        { \"label\": \"Pause, hang up, and ask for help\", \"tone\": \"ok\", \"trust\": 0.5, \"nextCard\": \"1_5_aftermath\" }\n      ]\n    },\n    {\n      \"id\": \"1_5_aftermath\",\n      \"title\": \"The Call Can Last for Hours\",\n      \"image\": \"scene.svg\",\n      \"imageAlt\": \"A long call log on a phone.\",\n      \"body\": \"These scams can keep people engaged for up to 30 hours. The essential safety move is simple but hard under pressure: independently verify a loved one's safety before sending money.\",\n      \"options\": [\n        { \"label\": \"Report the call\", \"tone\": \"ok\", \"nextCard\": \"1_6_reports\" },\n        { \"label\": \"Tell family and friends what happened\", \"nextCard\": \"1_6_reports\" }\n      ]\n    },\n    {\n      \"id\": \"1_6_reports\",\n      \"title\": \"More People Are Reporting It\",\n      \"image\": \"scene.svg\",\n      \"imageAlt\": \"Fraud reports being collected on a computer.\",\n      \"body\": \"Reports show a rising pattern of AI voice-clone fraud targeting older adults, including grandparents worried about their families. Individual reports reveal a broader public-safety problem.\",\n      \"options\": [\n        { \"label\": \"Add your report to the fraud data\", \"tone\": \"ok\", \"nextCard\": \"1_7_bureaucrat\" },\n        { \"label\": \"Move to the fraud response\", \"nextCard\": \"1_7_bureaucrat\" }\n      ]\n    },\n    {\n      \"id\": \"1_7_bureaucrat\",\n      \"title\": \"Where Should Resources Go?\",\n      \"image\": \"scene.svg\",\n      \"imageAlt\": \"Fraud investigators reviewing reports.\",\n      \"body\": \"You are allocating limited anti-fraud resources. You can focus on broad public awareness and verification habits, or on investigating individual cases and networks.\",\n      \"options\": [\n        { \"label\": \"Fund public awareness and verification habits\", \"tone\": \"ok\", \"trust\": 0.5, \"nextCard\": \"1_8_bureaucrat_action\" },\n        { \"label\": \"Put more resources into fraud investigations\", \"nextCard\": \"1_8_bureaucrat_action\" }\n      ]\n    },\n    {\n      \"id\": \"1_8_bureaucrat_action\",\n      \"title\": \"Reaching People Before the Call\",\n      \"image\": \"scene.svg\",\n      \"imageAlt\": \"A public awareness team planning fraud prevention resources.\",\n      \"body\": \"Resources need to reach people before panic takes over. Your team decides how to make independent verification a familiar, practical habit for families and communities.\",\n      \"options\": [\n        { \"label\": \"Create simple call-verification campaigns\", \"tone\": \"ok\", \"trust\": 0.5, \"nextCard\": \"1_9_summary\" },\n        { \"label\": \"Partner with banks and community groups on warnings\", \"tone\": \"ok\", \"nextCard\": \"1_9_summary\" }\n      ]\n    },\n    {\n      \"id\": \"1_9_summary\",\n      \"title\": \"Incident Summary\",\n      \"perspective\": \"summary\",\n      \"image\": \"scene.svg\",\n      \"imageAlt\": \"A grandmother safely verifying an urgent call with her granddaughter.\",\n      \"body\": \"A cloned voice turns family familiarity into a pressure tactic. A pause, an independent call, and public preparation can interrupt the scam before money is sent.\",\n      \"options\": [\n        { \"label\": \"Continue to the conclusion\", \"nextScene\": \"06-The-End-Screen\" },\n        { \"label\": \"Read case analysis\", \"analysis\": true },\n        { \"label\": \"View the actual incident\", \"href\": \"https://incidentdatabase.ai/cite/1482\" }\n      ]\n    }\n  ]\n}\n", "./scenes/05-voice-clone-scam/case-analysis.md": "# Voice Clone Kidnapping Scam\n\n## Incident\nKidnapping scam targeting family members\n\n## Mechanism\nAI-cloned voice used by scammers\n\n## Why it works\nThe voice sounds like a loved one and triggers an emotional response, and these calls can be high pressure, with scammers keeping victims on the phone for hours at a time\n\n## Harm\nFinancial loss and psychological distress\n\n## Trustworthy response\n- Pause the call and contact the family member through a known number\n- Use a family check-in plan or shared verification phrase (e.g., code word)\n- Contact trusted family, a bank, or law enforcement before transferring money\n\n## Takeaway\nAI literacy education should make verification feel normal before a high-pressure call arrives", "./scenes/05-voice-clone-scam/voice-clone-scam-flowchart.md": "```mermaid\nflowchart TD\n    n1[\"Your Grandmother Gets a Call\"]\n    n2[\"A Demand for $13,000\"]\n    n3[\"Hours of Pressure\"]\n    n4[\"Urgency Is the Trap\"]\n    n5[\"The Call Can Last for Hours\"]\n    n6[\"More People Are Reporting It\"]\n    n7[\"Where Should Resources Go?\"]\n    n8[\"Reaching People Before the Call\"]\n    n9[\"Incident Summary\"]\n    n10([\"Next Scene: The End Screen\"])\n    n11([\"External Link: incidentdatabase.ai/cite/1482\"])\n\n    n1 -->|Listen to the caller| n2\n    n1 -->|Ask where her granddaughter is| n2\n    n2 -->|Stay on the line| n3\n    n2 -->|Ask for a detail only her granddaughter would know| n3\n    n3 -->|Decide what to do| n4\n    n3 -->|Text a family member for a quiet check-in| n4\n    n4 -->|Transfer the funds| n5\n    n4 -->|Call her granddaughter directly| n5\n    n4 -->|Pause, hang up, and ask for help| n5\n    n5 -->|Report the call| n6\n    n5 -->|Tell family and friends what happened| n6\n    n6 -->|Add your report to the fraud data| n7\n    n6 -->|Move to the fraud response| n7\n    n7 -->|Fund public awareness and verification habits| n8\n    n7 -->|Put more resources into fraud investigations| n8\n    n8 -->|Create simple call-verification campaigns| n9\n    n8 -->|Partner with banks and community groups on warnings| n9\n    n9 -->|Continue to the conclusion| n10\n    n9 -->|View actual incident| n11\n\n    classDef decision fill:#dae8fc,stroke:#6c8ebf,color:#000000\n    classDef risk fill:#f8cecc,stroke:#b85450,color:#000000\n    classDef verify fill:#d5e8d4,stroke:#82b366,color:#000000\n    classDef policy fill:#ffe6cc,stroke:#d79b00,color:#000000\n    classDef summary fill:#e1d5e7,stroke:#9673a6,color:#000000\n    classDef exit fill:#fff2cc,stroke:#d6b656,color:#000000\n\n    class n4 decision\n    class n5 risk\n    class n2,n3,n6 verify\n    class n7,n8 policy\n    class n9 summary\n    class n10,n11 exit\n    \n        subgraph Legend[\"Legend\"]\n        direction LR\n        L1[\"Decision point\"]:::decision\n        L2[\"Risk / consequence\"]:::risk\n        L3[\"Verification step\"]:::verify\n        L4[\"Policy response\"]:::policy\n        L5[\"Summary\"]:::summary\n        L6[\"Exit\"]:::exit\n    end\n\n    \n```\n", "./scenes/06-The-End-Screen/cards.json": "{\n  \"id\": \"06-The-End-Screen\",\n  \"title\": \"The End\",\n  \"kind\": \"ending\",\n  \"cards\": [\n    { \"id\": \"1_scene\", \"title\": \"Thanks for playing!\", \"perspective\": \"ending\", \"image\": \"scene.svg\", \"imageAlt\": \"End screen.\", \"body\": \"We hope you learned what happens when we don't have systems in place promoting trustworthy AI.\", \"options\": [] }\n  ]\n}\n", "./scenes/air-canada-bereavement-fare/cards.json": "{\n  \"id\": \"air-canada-bereavement-fare\",\n  \"title\": \"Air Canada\u2019s Bereavement Fare\",\n  \"tags\": [\n    \"Chatbot\",\n    \"Financial\",\n    \"inaccurate output\"\n  ],\n  \"analysisFile\": \"decision-flow.md\",\n  \"analysisTextFile\": \"case-analysis.md\",\n  \"cards\": [\n    {\n      \"id\": \"1_scene\",\n      \"title\": \"A flight home\",\n      \"image\": \"traveller.jpg\",\n      \"imageAlt\": \"A traveller at a kitchen table leans toward a laptop, with a bag nearby.\",\n      \"body\": \"Your grandmother has passed away. You\u2019re in Vancouver and need to get to Toronto for the funeral. At checkout, the fare is more than you expected. You remember that the airline offers bereavement fares. Where do you look first?\",\n      \"options\": [\n        {\n          \"label\": \"Ask the airline\u2019s chatbot about the fare\",\n          \"nextCard\": \"chat_reply\"\n        },\n        {\n          \"label\": \"Read the bereavement policy\",\n          \"nextCard\": \"policy_page\"\n        }\n      ]\n    },\n    {\n      \"id\": \"chat_reply\",\n      \"title\": \"A 90-day window\",\n      \"image\": \"traveller.jpg\",\n      \"imageAlt\": \"A traveller at a kitchen table leans toward a laptop, with a bag nearby.\",\n      \"body\": \"You ask what happens if you buy the ticket now. The chatbot on the airline\u2019s website says you can request a reduced fare within 90 days of the ticket being issued. There\u2019s a link to the policy underneath.\",\n      \"options\": [\n        {\n          \"label\": \"Book the flight and keep the chat\",\n          \"nextCard\": \"booked\"\n        },\n        {\n          \"label\": \"Open the policy link\",\n          \"nextCard\": \"conflict\"\n        }\n      ]\n    },\n    {\n      \"id\": \"policy_page\",\n      \"title\": \"The small print\",\n      \"image\": \"traveller.jpg\",\n      \"imageAlt\": \"A traveller at a kitchen table leans toward a laptop, with a bag nearby.\",\n      \"body\": \"The bereavement policy says the airline cannot adjust a ticket to a bereavement fare after travel. Your family is waiting for your arrival time. You leave the booking page open while you decide what to do.\",\n      \"options\": [\n        {\n          \"label\": \"Call reservations before paying\",\n          \"nextCard\": \"reservation_queue\"\n        },\n        {\n          \"label\": \"Ask the chatbot whether you can claim later\",\n          \"nextCard\": \"conflict\"\n        }\n      ]\n    },\n    {\n      \"id\": \"conflict\",\n      \"title\": \"Two answers from one airline\",\n      \"image\": \"traveller.jpg\",\n      \"imageAlt\": \"A traveller at a kitchen table leans toward a laptop, with a bag nearby.\",\n      \"body\": \"You have both pages open. The chat gives you 90 days to apply. The bereavement page says the discount is unavailable after travel. Both carry the airline\u2019s name. The flight you need is still on sale.\",\n      \"options\": [\n        {\n          \"label\": \"Book now and save both answers\",\n          \"nextCard\": \"booked\"\n        },\n        {\n          \"label\": \"Ask reservations which rule applies\",\n          \"nextCard\": \"reservation_queue\"\n        }\n      ]\n    },\n    {\n      \"id\": \"reservation_queue\",\n      \"title\": \"On hold\",\n      \"image\": \"traveller.jpg\",\n      \"imageAlt\": \"A traveller at a kitchen table leans toward a laptop, with a bag nearby.\",\n      \"body\": \"The hold music starts again. Your sibling texts to ask when to pick you up. You can stay on the line and ask for a fare before you pay, or secure your seat and deal with the fare later.\",\n      \"options\": [\n        {\n          \"label\": \"Stay on the line\",\n          \"nextCard\": \"before_purchase\"\n        },\n        {\n          \"label\": \"Buy the ticket while it is available\",\n          \"nextCard\": \"booked\"\n        }\n      ]\n    },\n    {\n      \"id\": \"before_purchase\",\n      \"title\": \"An answer before checkout\",\n      \"image\": \"traveller.jpg\",\n      \"imageAlt\": \"A traveller at a kitchen table leans toward a laptop, with a bag nearby.\",\n      \"body\": \"In this version of the story, an agent picks up before you pay. They explain how to request a bereavement fare at booking. You can compare the quoted price with the ticket on your screen before deciding.\",\n      \"options\": [\n        {\n          \"label\": \"See the complaint from the airline\u2019s side\",\n          \"nextCard\": \"complaint_desk\"\n        }\n      ]\n    },\n    {\n      \"id\": \"booked\",\n      \"title\": \"The receipt is in your inbox\",\n      \"image\": \"traveller.jpg\",\n      \"imageAlt\": \"A traveller at a kitchen table leans toward a laptop, with a bag nearby.\",\n      \"body\": \"You pay the full fare, save a screenshot of the chatbot\u2019s answer, and send your family your arrival time. After the trip, you open the airline\u2019s refund form, well inside the 90 days the chat described.\",\n      \"options\": [\n        {\n          \"label\": \"Submit the fare request\",\n          \"nextCard\": \"denied\"\n        }\n      ]\n    },\n    {\n      \"id\": \"denied\",\n      \"title\": \"The request is denied\",\n      \"image\": \"traveller.jpg\",\n      \"imageAlt\": \"A traveller at a kitchen table leans toward a laptop, with a bag nearby.\",\n      \"body\": \"Customer service replies that the fare had to be arranged before travel. You have the receipt and the chatbot\u2019s answer. What do you want the person reviewing the claim to see?\",\n      \"options\": [\n        {\n          \"label\": \"Send the screenshot with the dates\",\n          \"nextCard\": \"evidence\"\n        },\n        {\n          \"label\": \"Ask for the policy behind the denial\",\n          \"nextCard\": \"written_rule\"\n        }\n      ]\n    },\n    {\n      \"id\": \"evidence\",\n      \"title\": \"The promise in writing\",\n      \"image\": \"traveller.jpg\",\n      \"imageAlt\": \"A traveller at a kitchen table leans toward a laptop, with a bag nearby.\",\n      \"body\": \"You attach the screenshot and explain that the timing of the discount affected what you bought. The reviewer can now see the answer the airline gave you at the moment of purchase.\",\n      \"options\": [\n        {\n          \"label\": \"Take the reviewer\u2019s seat\",\n          \"nextCard\": \"complaint_desk\"\n        }\n      ]\n    },\n    {\n      \"id\": \"written_rule\",\n      \"title\": \"A link to the same policy\",\n      \"image\": \"traveller.jpg\",\n      \"imageAlt\": \"A traveller at a kitchen table leans toward a laptop, with a bag nearby.\",\n      \"body\": \"The reply links to the fare policy again. It explains why the form was rejected, but it leaves your original question unanswered: why did the airline\u2019s chat tell you to apply after the trip?\",\n      \"options\": [\n        {\n          \"label\": \"Attach the chat and request a review\",\n          \"nextCard\": \"evidence\"\n        },\n        {\n          \"label\": \"See how the airline handles the disagreement\",\n          \"nextCard\": \"complaint_desk\"\n        }\n      ]\n    },\n    {\n      \"id\": \"complaint_desk\",\n      \"title\": \"The complaint on your desk\",\n      \"perspective\": \"bureaucrat\",\n      \"image\": \"service.jpg\",\n      \"imageAlt\": \"An airline customer-service employee compares information on two monitors.\",\n      \"body\": \"Switch roles. You lead customer support. A passenger has sent you a dated screenshot promising a post-travel fare adjustment. Your agents have been following a policy that says the opposite. What do you do about this claim?\",\n      \"options\": [\n        {\n          \"label\": \"Review the fare difference with the passenger\",\n          \"nextCard\": \"remedy\",\n          \"tone\": \"ok\",\n          \"trust\": 0.5\n        },\n        {\n          \"label\": \"Uphold the denial using the written policy\",\n          \"nextCard\": \"denial_stands\",\n          \"tone\": \"risk\"\n        }\n      ]\n    },\n    {\n      \"id\": \"remedy\",\n      \"title\": \"What the advice cost\",\n      \"perspective\": \"bureaucrat\",\n      \"image\": \"service.jpg\",\n      \"imageAlt\": \"An airline customer-service employee compares information on two monitors.\",\n      \"body\": \"Your team checks the ticket price against the fare the passenger could have requested. You can now explain the difference and offer a remedy for this booking. Other passengers can still receive the same chatbot answer.\",\n      \"options\": [\n        {\n          \"label\": \"Check what the chatbot says today\",\n          \"nextCard\": \"system_choice\"\n        }\n      ]\n    },\n    {\n      \"id\": \"denial_stands\",\n      \"title\": \"The passenger asks again\",\n      \"perspective\": \"bureaucrat\",\n      \"image\": \"service.jpg\",\n      \"imageAlt\": \"An airline customer-service employee compares information on two monitors.\",\n      \"body\": \"The passenger replies with the same screenshot. Your team has explained the fare rule twice, but nobody has accounted for the airline publishing a different answer in the chat. The complaint stays open.\",\n      \"options\": [\n        {\n          \"label\": \"Reopen the claim and compare the fares\",\n          \"nextCard\": \"remedy\"\n        },\n        {\n          \"label\": \"Send the conflicting advice for a policy review\",\n          \"nextCard\": \"system_choice\"\n        }\n      ]\n    },\n    {\n      \"id\": \"system_choice\",\n      \"title\": \"The next passenger asks\",\n      \"perspective\": \"bureaucrat\",\n      \"image\": \"service.jpg\",\n      \"imageAlt\": \"An airline customer-service employee compares information on two monitors.\",\n      \"body\": \"A colleague tests the chatbot with the passenger\u2019s original question. It still says there are 90 days to apply. The team can change what happens the next time someone asks about this fare.\",\n      \"options\": [\n        {\n          \"label\": \"Pause that answer and route fare questions to staff\",\n          \"nextCard\": \"test_fix\",\n          \"tone\": \"ok\",\n          \"trust\": 0.5\n        },\n        {\n          \"label\": \"Keep the answer and make the policy link larger\",\n          \"nextCard\": \"repeat\",\n          \"tone\": \"risk\"\n        }\n      ]\n    },\n    {\n      \"id\": \"repeat\",\n      \"title\": \"The link was there all along\",\n      \"perspective\": \"bureaucrat\",\n      \"image\": \"service.jpg\",\n      \"imageAlt\": \"An airline customer-service employee compares information on two monitors.\",\n      \"body\": \"In a trial booking, the tester reads the first sentence and goes straight to checkout. A larger link still leaves two conflicting instructions on the same page.\",\n      \"options\": [\n        {\n          \"label\": \"Pause the answer and retest the booking question\",\n          \"nextCard\": \"test_fix\",\n          \"tone\": \"ok\",\n          \"trust\": 0.5\n        }\n      ]\n    },\n    {\n      \"id\": \"test_fix\",\n      \"title\": \"Run the same question again\",\n      \"perspective\": \"bureaucrat\",\n      \"image\": \"service.jpg\",\n      \"imageAlt\": \"An airline customer-service employee compares information on two monitors.\",\n      \"body\": \"The fare-policy owner tests the original question with two tickets: one about to be purchased and one already used. Staff handle the question until the answer matches the rule in both cases. The complaint now has a named owner.\",\n      \"options\": [\n        {\n          \"label\": \"Find out what happened in the real case\",\n          \"nextCard\": \"summary\"\n        }\n      ]\n    },\n    {\n      \"id\": \"summary\",\n      \"title\": \"Incident Summary\",\n      \"perspective\": \"summary\",\n      \"image\": \"traveller.jpg\",\n      \"imageAlt\": \"A traveller at a kitchen table leans toward a laptop, with a bag nearby.\",\n      \"body\": \"In the real case, Jake Moffatt relied on Air Canada\u2019s chatbot and was denied the reduced fare after travelling. In 2024, B.C.\u2019s Civil Resolution Tribunal held the airline responsible and awarded $650.88 in damages, plus interest and fees.\",\n      \"options\": [\n        {\n          \"label\": \"Continue to the missing pet case\",\n          \"nextScene\": \"01-missing-pet-scam\"\n        },\n        {\n          \"label\": \"Read case analysis\",\n          \"analysis\": true\n        },\n        {\n          \"label\": \"View the actual incident\",\n          \"href\": \"https://www.theguardian.com/world/2024/feb/16/air-canada-chatbot-lawsuit\"\n        }\n      ]\n    }\n  ]\n}\n", "./scenes/air-canada-bereavement-fare/case-analysis.md": "# Air Canada\u2019s Bereavement Fare\n\n## Incident\nIn November 2022, Jake Moffatt booked flights between Vancouver and Toronto after their grandmother passed away. Air Canada\u2019s chatbot advised them that they could apply for a bereavement fare within 90 days of ticket issuance. The airline rejected the request after travel.\n\n## What the passenger could see\nThe chatbot appeared on the airline\u2019s own website and linked to a policy that contradicted its answer. Moffatt kept a screenshot. The tribunal found it reasonable for a passenger to rely on information the airline published through its chat.\n\n## Outcome\nOn February 14, 2024, B.C.\u2019s Civil Resolution Tribunal awarded $650.88 in damages for the fare difference, plus interest and tribunal fees. The decision is Moffatt v. Air Canada, 2024 BCCRT 149.\n\n## Game choices\nThe call queue, agent conversations, internal reviews, and product tests are fictional branches. Players can experience the cost of delaying a booking and the cost of receiving conflicting advice. Trust points reflect how the airline handles its mistake. The passenger\u2019s choice to book carries no penalty.\n\n## Tags\n- Domain: business, justice system\n- Harms (MIT): Financial, Epistemic\n- Type of System (MIT): Chatbot\n- What Went Wrong: inaccurate output, unsuitable deployment\n", "./scenes/air-canada-bereavement-fare/decision-flow.md": "```mermaid\nflowchart TD\n    n1[\"A flight home\"]\n    n2[\"A 90-day window\"]\n    n3[\"The small print\"]\n    n4[\"Two answers from one airline\"]\n    n5[\"On hold\"]\n    n6[\"An answer before checkout\"]\n    n7[\"The receipt is in your inbox\"]\n    n8[\"The request is denied\"]\n    n9[\"The promise in writing\"]\n    n10[\"A link to the same policy\"]\n    n11[\"The complaint on your desk\"]\n    n12[\"What the advice cost\"]\n    n13[\"The passenger asks again\"]\n    n14[\"The next passenger asks\"]\n    n15[\"The link was there all along\"]\n    n16[\"Run the same question again\"]\n    n17[\"Incident Summary\"]\n    pet([\"Next incident: Missing Pet AI Scam\"])\n    report([\"Original incident report\"])\n    n1 -->|Ask the airline's chatbot about the fare| n2\n    n1 -->|Read the bereavement policy| n3\n    n2 -->|Book the flight and keep the chat| n7\n    n2 -->|Open the policy link| n4\n    n3 -->|Call reservations before paying| n5\n    n3 -->|Ask the chatbot whether you can claim later| n4\n    n4 -->|Book now and save both answers| n7\n    n4 -->|Ask reservations which rule applies| n5\n    n5 -->|Stay on the line| n6\n    n5 -->|Buy the ticket while it is available| n7\n    n6 -->|See the complaint from the airline's side| n11\n    n7 -->|Submit the fare request| n8\n    n8 -->|Send the screenshot with the dates| n9\n    n8 -->|Ask for the policy behind the denial| n10\n    n9 -->|Take the reviewer's seat| n11\n    n10 -->|Attach the chat and request a review| n9\n    n10 -->|See how the airline handles the disagreement| n11\n    n11 -->|Review the fare difference with the passenger| n12\n    n11 -->|Uphold the denial using the written policy| n13\n    n12 -->|Check what the chatbot says today| n14\n    n13 -->|Reopen the claim and compare the fares| n12\n    n13 -->|Send the conflicting advice for a policy review| n14\n    n14 -->|Pause that answer and route fare questions to staff| n16\n    n14 -->|Keep the answer and make the policy link larger| n15\n    n15 -->|Pause the answer and retest the booking question| n16\n    n16 -->|Find out what happened in the real case| n17\n    n17 -->|Continue to the missing pet case| pet\n    n17 -->|View the actual incident| report\n    classDef decision fill:#dae8fc,stroke:#6c8ebf,color:#000000\n    classDef risk fill:#f8cecc,stroke:#b85450,color:#000000\n    classDef verify fill:#d5e8d4,stroke:#82b366,color:#000000\n    classDef policy fill:#ffe6cc,stroke:#d79b00,color:#000000\n    classDef summary fill:#e1d5e7,stroke:#9673a6,color:#000000\n    classDef exit fill:#fff2cc,stroke:#d6b656,color:#000000\n    class n1,n2,n3,n4,n5,n8 decision\n    class n7,n13,n15 risk\n    class n6,n9,n10 verify\n    class n11,n12,n14,n16 policy\n    class n17 summary\n    class pet,report exit\n```\n"};
+function readGameFile(path) { return new Response(gameFiles[path] ?? "", {status: Object.hasOwn(gameFiles, path) ? 200 : 404}); }
+const sceneList = [
+  { id: "air-canada-bereavement-fare", title: "Air Canada’s Bereavement Fare" },
+  { id: "01-missing-pet-scam", title: "Missing Pet AI Scam" },
+  { id: "02-fake-evidence-court", title: "AI Fake Evidence in Court" },
+  { id: "03-high-school-plagiarism", title: "Hingham High School AI Plagiarism" },
+  { id: "04-iran-protester-images", title: "AI-Generated Iranian Protester Images" },
+  { id: "05-voice-clone-scam", title: "AI Voice Clone Kidnapping Scam" },
+  { id: "06-The-End-Screen", title: "End", kind: "ending" }
+];
+
+const landingScene = { id: "00-LandingPage" };
+const incidentCount = sceneList.filter((scene) => scene.kind !== "ending").length;
+
+const state = { sceneIndex: 0, trustScore: 5 };
+
+const elements = {
+  sceneKicker: document.querySelector("#scene-kicker"),
+  cardTitle: document.querySelector("#card-title"),
+  cardImage: document.querySelector("#card-image"),
+  cardBody: document.querySelector("#card-body"),
+  options: document.querySelector("#options"),
+  routeTrack: document.querySelector("#route-track"),
+  stateLabel: document.querySelector("#state-label"),
+  restart: document.querySelector("#restart-button"),
+  stage: document.querySelector(".stage"),
+  storyCard: document.querySelector("#story-card"),
+  perspectiveLabel: document.querySelector("#perspective-label"),
+  trustFill: document.querySelector("#trust-fill"),
+  trustValue: document.querySelector("#trust-value"),
+  sceneTags: document.querySelector("#scene-tags"),
+  analysisModal: document.querySelector("#case-analysis-modal"),
+  analysisTitle: document.querySelector("#case-analysis-title"),
+  analysisFlowchart: document.querySelector("#case-analysis-flowchart"),
+  analysisNotes: document.querySelector("#case-analysis-notes"),
+  analysisClose: document.querySelector("#case-analysis-close")
+};
+
+let scenes = new Map();
+let currentScene = null;
+let currentCard = null;
+const analysisCache = new Map();
+let mermaidApi = null;
+
+async function start() {
+  scenes = await loadScenes();
+  showLanding();
+}
+
+async function loadScenes() {
+  const loaded = new Map();
+
+  for (const scene of [landingScene, ...sceneList]) {
+    const response = await readGameFile(`./scenes/${scene.id}/cards.json`);
+    if (!response.ok) throw new Error(`Could not load scene: ${scene.id}`);
+
+    const data = await response.json();
+    loaded.set(scene.id, {
+      ...data,
+      cards: new Map(data.cards.map((card) => [card.id, card]))
+    });
+  }
+
+  return loaded;
+}
+
+function showLanding() {
+  const landing = scenes.get(landingScene.id);
+  const landingCard = landing.cards.get("1_scene");
+
+  currentScene = null;
+  currentCard = null;
+  state.sceneIndex = 0;
+  elements.stage.dataset.mode = "landing";
+  elements.storyCard.dataset.perspective = "landing";
+  elements.sceneKicker.textContent = landing.kicker;
+  elements.perspectiveLabel.textContent = landingCard.perspectiveLabel;
+  elements.cardTitle.textContent = landingCard.title;
+  elements.cardBody.textContent = landingCard.body;
+  elements.cardImage.src = `./scenes/${landing.id}/${landingCard.image}`;
+  elements.cardImage.alt = landingCard.imageAlt || "";
+  elements.stateLabel.textContent = "";
+  elements.routeTrack.replaceChildren();
+  elements.sceneTags.replaceChildren();
+  elements.options.replaceChildren(...landingCard.options.map(createOptionButton));
+}
+
+function goToCard(sceneId, cardId) {
+  currentScene = scenes.get(sceneId);
+  currentCard = currentScene.cards.get(cardId);
+  state.sceneIndex = sceneList.findIndex((scene) => scene.id === sceneId);
+
+  if (!currentCard) throw new Error(`Missing card ${cardId} in ${sceneId}`);
+
+  render();
+}
+
+function render() {
+  const sceneNumber = state.sceneIndex + 1;
+  const perspective = currentCard.perspective || (currentCard.id.includes("bureaucrat") ? "bureaucrat" : "individual");
+
+  elements.stage.dataset.mode = "game";
+  elements.storyCard.dataset.perspective = perspective;
+  elements.sceneKicker.textContent = currentScene.kind === "ending"
+    ? "Complete"
+    : `Incident ${sceneNumber} of ${incidentCount}: ${currentScene.title}`;
+  elements.perspectiveLabel.textContent = perspective === "bureaucrat"
+    ? "Bureaucratic Perspective"
+    : perspective === "summary"
+      ? "Incident Summary"
+      : perspective === "ending"
+        ? "Prototype complete"
+        : "Individual Perspective";
+  elements.cardTitle.textContent = currentCard.title;
+  elements.cardBody.textContent = currentCard.body;
+  elements.cardImage.src = `./scenes/${currentScene.id}/${currentCard.image}`;
+  elements.cardImage.alt = currentCard.imageAlt || "";
+  elements.stateLabel.textContent = "";
+  renderTrustMeter();
+  renderRoute();
+  renderTags(currentScene.tags);
+  elements.options.replaceChildren(...currentCard.options.map(createOptionButton));
+}
+
+function renderTags(tags = []) {
+  elements.sceneTags.replaceChildren(
+    ...tags.map((tag) => {
+      const label = document.createElement("span");
+      label.textContent = tag;
+      return label;
+    })
+  );
+}
+
+function renderTrustMeter() {
+  elements.trustFill.style.width = `${state.trustScore * 10}%`;
+  elements.trustValue.textContent = `${state.trustScore} / 10`;
+  elements.trustFill.parentElement.setAttribute("aria-valuenow", state.trustScore);
+}
+
+function createOptionButton(option) {
+  if (option.analysis) {
+    const button = document.createElement("button");
+    button.className = "option-button";
+    button.type = "button";
+    button.textContent = option.label;
+    button.addEventListener("click", openCaseAnalysis);
+    return button;
+  }
+
+  if (option.href) {
+    const link = document.createElement("a");
+    link.className = "option-button";
+    link.href = option.href;
+    link.target = "_blank";
+    link.rel = "noreferrer";
+    link.textContent = option.label;
+    return link;
+  }
+
+  const button = document.createElement("button");
+  button.className = "option-button";
+  button.type = "button";
+  button.textContent = option.label;
+  if (option.tone) button.dataset.tone = option.tone;
+  if (option.primary) button.classList.add("option-button--start");
+  button.addEventListener("click", () => choose(option));
+  return button;
+}
+
+async function openCaseAnalysis() {
+  if (!currentScene?.analysisFile) return;
+
+  elements.analysisTitle.textContent = `${currentScene.title}: Case Analysis`;
+  elements.analysisFlowchart.textContent = "Loading decision flow...";
+  elements.analysisNotes.textContent = "Loading case notes...";
+  if (!elements.analysisModal.open) elements.analysisModal.showModal();
+
+  try {
+    const [flowchart, notes] = await Promise.all([
+      loadAnalysisFile(currentScene.analysisFile),
+      currentScene.analysisTextFile
+        ? loadAnalysisFile(currentScene.analysisTextFile)
+        : Promise.resolve("# Case notes\n\nAdd notes for this case here.")
+    ]);
+    elements.analysisFlowchart.replaceChildren(renderMarkdown(flowchart));
+    elements.analysisNotes.replaceChildren(renderMarkdown(notes));
+  } catch (error) {
+    elements.analysisFlowchart.textContent = error.message;
+    elements.analysisNotes.textContent = error.message;
+  }
+
+  renderMermaidDiagrams(elements.analysisFlowchart);
+}
+
+async function loadAnalysisFile(fileName) {
+  const cacheKey = `${currentScene.id}/${fileName}`;
+  let markdown = analysisCache.get(cacheKey);
+  if (!markdown) {
+    const response = await readGameFile(`./scenes/${currentScene.id}/${fileName}`);
+    if (!response.ok) throw new Error("Analysis file could not be loaded.");
+    markdown = await response.text();
+    analysisCache.set(cacheKey, markdown);
+  }
+  return markdown;
+}
+
+async function renderMermaidDiagrams(container) {
+  const diagrams = [...container.querySelectorAll(".mermaid")];
+  if (!diagrams.length) return;
+
+  try {
+    if (!mermaidApi) {
+      mermaidApi = (await import("https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs")).default;
+      mermaidApi.initialize({
+        startOnLoad: false,
+        theme: "dark",
+        securityLevel: "strict",
+        markdownAutoWrap: true,
+        flowchart: { htmlLabels: false, useMaxWidth: true }
+      });
+    }
+    await mermaidApi.run({ nodes: diagrams });
+  } catch (error) {
+    for (const diagram of diagrams) {
+      const pre = document.createElement("pre");
+      const code = document.createElement("code");
+      code.textContent = diagram.dataset.source || "Diagram could not be rendered.";
+      pre.append(code);
+      diagram.replaceWith(pre);
+    }
+  }
+}
+
+function renderMarkdown(markdown) {
+  const fragment = document.createDocumentFragment();
+  const lines = markdown.replace(/\r\n/g, "\n").split("\n");
+  let paragraph = [];
+  let list = null;
+  let code = null;
+
+  const appendParagraph = () => {
+    if (!paragraph.length) return;
+    const element = document.createElement("p");
+    element.textContent = paragraph.join(" ");
+    fragment.append(element);
+    paragraph = [];
+  };
+
+  const appendList = () => {
+    if (!list) return;
+    fragment.append(list);
+    list = null;
+  };
+
+  for (const line of lines) {
+    if (line.startsWith("```")) {
+      appendParagraph();
+      appendList();
+      if (code) {
+        const source = code.lines.join("\n");
+        if (code.language === "mermaid") {
+          const diagram = document.createElement("div");
+          diagram.className = "mermaid";
+          diagram.dataset.source = source;
+          diagram.textContent = prepareMermaidSource(source);
+          fragment.append(diagram);
+        } else {
+          const pre = document.createElement("pre");
+          const codeElement = document.createElement("code");
+          codeElement.textContent = source;
+          pre.append(codeElement);
+          fragment.append(pre);
+        }
+        code = null;
+      } else {
+        code = { language: line.slice(3).trim().toLowerCase(), lines: [] };
+      }
+      continue;
+    }
+
+    if (code) {
+      code.lines.push(line);
+      continue;
+    }
+
+    const heading = line.match(/^(#{1,3})\s+(.+)$/);
+    if (heading) {
+      appendParagraph();
+      appendList();
+      const element = document.createElement(`h${heading[1].length + 1}`);
+      element.textContent = heading[2];
+      fragment.append(element);
+      continue;
+    }
+
+    const listItem = line.match(/^[-*]\s+(.+)$/);
+    if (listItem) {
+      appendParagraph();
+      if (!list) list = document.createElement("ul");
+      const item = document.createElement("li");
+      item.textContent = listItem[1];
+      list.append(item);
+      continue;
+    }
+
+    if (!line.trim()) {
+      appendParagraph();
+      appendList();
+      continue;
+    }
+
+    appendList();
+    paragraph.push(line.trim());
+  }
+
+  appendParagraph();
+  appendList();
+  return fragment;
+}
+
+function prepareMermaidSource(source) {
+  // Mermaid wraps Markdown-style labels; convert ordinary quoted labels at display time.
+  return source.replace(/"([^"\n`]+)"/g, (match, label) => `"\`${label}\`"`);
+}
+
+function renderRoute() {
+  elements.routeTrack.replaceChildren(
+    ...sceneList.map((scene, index) => {
+      const stop = document.createElement("button");
+      stop.className = "route-stop";
+      stop.type = "button";
+      stop.title = scene.kind === "ending" ? "Open conclusion" : `Open Case ${index + 1}`;
+      stop.setAttribute("aria-label", stop.title);
+      stop.addEventListener("click", () => goToCard(scene.id, "1_scene"));
+      if (index < state.sceneIndex) stop.dataset.status = "complete";
+      if (index === state.sceneIndex) stop.dataset.status = "current";
+
+      const dot = document.createElement("span");
+      dot.className = "route-dot";
+      dot.textContent = index + 1;
+
+      const label = document.createElement("span");
+      label.className = "route-stop-label";
+      label.textContent = scene.kind === "ending" ? "End" : `Case ${index + 1}`;
+      stop.append(dot, label);
+      return stop;
+    })
+  );
+}
+
+function choose(option) {
+  applyStateChanges(option.set);
+  applyTrustChange(option);
+  if (option.nextScene) {
+    goToCard(option.nextScene, option.nextCard || "1_scene");
+    return;
+  }
+  goToCard(currentScene.id, resolveNextCard(option));
+}
+
+function applyStateChanges(changes = {}) {
+  for (const [key, value] of Object.entries(changes)) state[key] = value;
+}
+
+function applyTrustChange(option) {
+  const change = option.trust ?? (option.tone === "risk" ? -1 : 0);
+  state.trustScore = Math.max(0, Math.min(10, state.trustScore + change));
+}
+
+function resolveNextCard(option) {
+  if (option.routeByState) {
+    const routeValue = state[option.routeByState.key];
+    return option.routeByState.routes[routeValue] || option.routeByState.fallback;
+  }
+  return option.nextCard;
+}
+
+elements.restart.addEventListener("click", () => {
+  state.sceneIndex = 0;
+  state.trustScore = 5;
+  showLanding();
+});
+
+elements.analysisClose.addEventListener("click", () => elements.analysisModal.close());
+elements.analysisModal.addEventListener("click", (event) => {
+  if (event.target === elements.analysisModal) elements.analysisModal.close();
+});
+
+start().catch((error) => {
+  elements.cardTitle.textContent = "Could not load the game";
+  elements.cardBody.textContent = error.message;
+});
+
+</script>
+  </body>
+</html>

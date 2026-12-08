@@ -1,0 +1,692 @@
+
+```text
+------------------------------------------ DETAILED UML ------------------------------------------
+
+[START GAME]
+    |
+    v
+
++----------------------------------------------------------------------------------+
+| CASE 1 - AIR CANADA BEREAVEMENT FARE                                             |
++----------------------------------------------------------------------------------+
+
++----------------------------------------------------------------------------------+
+| 1_scene - A flight home                                                          |
+| Your grandmother has passed away. You’re in Vancouver and need to get to Toronto |
+| for the funeral. At checkout, the fare is more than you expected. You remember   |
+| that the airline offers bereavement fares. Where do you look first?              |
+|                                                                                  |
+| [Ask the airline’s chatbot about the fare] --> chat_reply                        |
+| [Read the bereavement policy] --> policy_page                                    |
++----------------------------------------------------------------------------------+
+
++----------------------------------------------------------------------------------+
+| chat_reply - A 90-day window                                                     |
+| You ask what happens if you buy the ticket now. The chatbot on the airline’s     |
+| website says you can request a reduced fare within 90 days of the ticket being   |
+| issued. There’s a link to the policy underneath.                                 |
+|                                                                                  |
+| [Book the flight and keep the chat] --> booked                                   |
+| [Open the policy link] --> conflict                                              |
++----------------------------------------------------------------------------------+
+
++----------------------------------------------------------------------------------+
+| policy_page - The small print                                                    |
+| The bereavement policy says the airline cannot adjust a ticket to a bereavement  |
+| fare after travel. Your family is waiting for your arrival time. You leave the   |
+| booking page open while you decide what to do.                                   |
+|                                                                                  |
+| [Call reservations before paying] --> reservation_queue                          |
+| [Ask the chatbot whether you can claim later] --> conflict                       |
++----------------------------------------------------------------------------------+
+
++----------------------------------------------------------------------------------+
+| conflict - Two answers from one airline                                          |
+| You have both pages open. The chat gives you 90 days to apply. The bereavement   |
+| page says the discount is unavailable after travel. Both carry the airline’s     |
+| name. The flight you need is still on sale.                                      |
+|                                                                                  |
+| [Book now and save both answers] --> booked                                      |
+| [Ask reservations which rule applies] --> reservation_queue                      |
++----------------------------------------------------------------------------------+
+
++----------------------------------------------------------------------------------+
+| reservation_queue - On hold                                                      |
+| The hold music starts again. Your sibling texts to ask when to pick you up. You  |
+| can stay on the line and ask for a fare before you pay, or secure your seat and  |
+| deal with the fare later.                                                        |
+|                                                                                  |
+| [Stay on the line] --> before_purchase                                           |
+| [Buy the ticket while it is available] --> booked                                |
++----------------------------------------------------------------------------------+
+
++----------------------------------------------------------------------------------+
+| before_purchase - An answer before checkout                                      |
+| In this version of the story, an agent picks up before you pay. They explain how |
+| to request a bereavement fare at booking. You can compare the quoted price with  |
+| the ticket on your screen before deciding.                                       |
+|                                                                                  |
+| [See the complaint from the airline’s side] --> complaint_desk                   |
++----------------------------------------------------------------------------------+
+
++----------------------------------------------------------------------------------+
+| booked - The receipt is in your inbox                                            |
+| You pay the full fare, save a screenshot of the chatbot’s answer, and send your  |
+| family your arrival time. After the trip, you open the airline’s refund form,    |
+| well inside the 90 days the chat described.                                      |
+|                                                                                  |
+| [Submit the fare request] --> denied                                             |
++----------------------------------------------------------------------------------+
+
++----------------------------------------------------------------------------------+
+| denied - The request is denied                                                   |
+| Customer service replies that the fare had to be arranged before travel. You     |
+| have the receipt and the chatbot’s answer. What do you want the person reviewing |
+| the claim to see?                                                                |
+|                                                                                  |
+| [Send the screenshot with the dates] --> evidence                                |
+| [Ask for the policy behind the denial] --> written_rule                          |
++----------------------------------------------------------------------------------+
+
++----------------------------------------------------------------------------------+
+| evidence - The promise in writing                                                |
+| You attach the screenshot and explain that the timing of the discount affected   |
+| what you bought. The reviewer can now see the answer the airline gave you at the |
+| moment of purchase.                                                              |
+|                                                                                  |
+| [Take the reviewer’s seat] --> complaint_desk                                    |
++----------------------------------------------------------------------------------+
+
++----------------------------------------------------------------------------------+
+| written_rule - A link to the same policy                                         |
+| The reply links to the fare policy again. It explains why the form was rejected, |
+| but it leaves your original question unanswered: why did the airline’s chat tell |
+| you to apply after the trip?                                                     |
+|                                                                                  |
+| [Attach the chat and request a review] --> evidence                              |
+| [See how the airline handles the disagreement] --> complaint_desk                |
++----------------------------------------------------------------------------------+
+
++----------------------------------------------------------------------------------+
+| complaint_desk - The complaint on your desk                                      |
+| Switch roles. You lead customer support. A passenger has sent you a dated        |
+| screenshot promising a post-travel fare adjustment. Your agents have been        |
+| following a policy that says the opposite. What do you do about this claim?      |
+|                                                                                  |
+| [Review the fare difference with the passenger] --> remedy                       |
+| [Uphold the denial using the written policy] --> denial_stands                   |
++----------------------------------------------------------------------------------+
+
++----------------------------------------------------------------------------------+
+| remedy - What the advice cost                                                    |
+| Your team checks the ticket price against the fare the passenger could have      |
+| requested. You can now explain the difference and offer a remedy for this        |
+| booking. Other passengers can still receive the same chatbot answer.             |
+|                                                                                  |
+| [Check what the chatbot says today] --> system_choice                            |
++----------------------------------------------------------------------------------+
+
++----------------------------------------------------------------------------------+
+| denial_stands - The passenger asks again                                         |
+| The passenger replies with the same screenshot. Your team has explained the fare |
+| rule twice, but nobody has accounted for the airline publishing a different      |
+| answer in the chat. The complaint stays open.                                    |
+|                                                                                  |
+| [Reopen the claim and compare the fares] --> remedy                              |
+| [Send the conflicting advice for a policy review] --> system_choice              |
++----------------------------------------------------------------------------------+
+
++----------------------------------------------------------------------------------+
+| system_choice - The next passenger asks                                          |
+| A colleague tests the chatbot with the passenger’s original question. It still   |
+| says there are 90 days to apply. The team can change what happens the next time  |
+| someone asks about this fare.                                                    |
+|                                                                                  |
+| [Pause that answer and route fare questions to staff] --> test_fix               |
+| [Keep the answer and make the policy link larger] --> repeat                     |
++----------------------------------------------------------------------------------+
+
++----------------------------------------------------------------------------------+
+| repeat - The link was there all along                                            |
+| In a trial booking, the tester reads the first sentence and goes straight to     |
+| checkout. A larger link still leaves two conflicting instructions on the same    |
+| page.                                                                            |
+|                                                                                  |
+| [Pause the answer and retest the booking question] --> test_fix                  |
++----------------------------------------------------------------------------------+
+
++----------------------------------------------------------------------------------+
+| test_fix - Run the same question again                                           |
+| The fare-policy owner tests the original question with two tickets: one about to |
+| be purchased and one already used. Staff handle the question until the answer    |
+| matches the rule in both cases. The complaint now has a named owner.             |
+|                                                                                  |
+| [Find out what happened in the real case] --> summary                            |
++----------------------------------------------------------------------------------+
+
++----------------------------------------------------------------------------------+
+| summary - Incident Summary                                                       |
+| In the real case, Jake Moffatt relied on Air Canada’s chatbot and was denied the |
+| reduced fare after travelling. In 2024, B.C.’s Civil Resolution Tribunal held    |
+| the airline responsible and awarded $650.88 in damages, plus interest and fees.  |
+|                                                                                  |
+| [Continue to the missing pet case] --> CASE 2                                    |
+| [Read case analysis] --> Case analysis                                           |
+| [View the actual incident] --> Original incident report                          |
++----------------------------------------------------------------------------------+
+    |
+    v
+
++----------------------------------------------------------------------------------+
+| CASE 2 - MISSING PET AI SCAM                                                     |
++----------------------------------------------------------------------------------+
+
++----------------------------------------------------------------------------------+
+| 1_scene - Your Dog Is Missing                                                    |
+| You just came home from work and realize your dog is not in the yard. Panic     |
+| sets in. What should you do first?                                               |
+|                                                                                  |
+| [Post in the neighborhood Facebook group] --> 1_2_scene                         |
+| [Put up flyers around the neighborhood] --> 1_2_scene                           |
++----------------------------------------------------------------------------------+
+    |
+    v
++----------------------------------------------------------------------------------+
+| 1_2_scene - Someone Found Her                                                    |
+| You receive a call: your dog was hit by a car and needs $2,800 surgery. The     |
+| caller says any delay could cost her life. When you ask for proof, they send an |
+| image of your dog on an operating table.                                         |
+|                                                                                  |
+| [Send the money to the veterinary office] --> 1_3_sent_money                    |
+| [Search for the clinic and drive there] --> 1_3_find_clinic                     |
++----------------------------------------------------------------------------------+
+
++------------------------------------------+    +----------------------------------+
+| 1_3_sent_money - Payment Sent            |    | 1_3_find_clinic - Which Clinic? |
+| You send the money. As you are about to  |    | A quick search does not clearly  |
+| leave for the clinic, there is a knock   |    | identify the office. You decide  |
+| at the door.                             |    | to drive there, then realize you |
+|                                          |    | are not certain which clinic the |
+| [Open the door] --> 1_4_neighbor         |    | caller named.                    |
+| [Ignore it and drive to the clinic]      |    |                                  |
+|     --> 1_4_paid_clinic                  |    | [Call back for the address]      |
++------------------------------------------+    |     --> 1_4_unpaid_clinic        |
+                                                | [Drive to the clinic you found]  |
+                                                |     --> 1_4_unpaid_clinic        |
+                                                +----------------------------------+
+
++------------------------------------------+    +----------------------------------+
+| 1_4_neighbor - Your Dog Is Fine          |    | 1_4_paid_clinic - No One Has    |
+| Your elderly neighbor is standing outside|    | Seen Your Dog                    |
+| with your dog, who is clearly fine.      |    | The clinic staff do not know what|
+| Relief turns into confusion: who did you |    | you are talking about. They have |
+| just send $2,800 to?                     |    | not seen your dog, and they did  |
+|                                          |    | not request a payment.           |
+| [Call back the number that contacted you]|    |                                  |
+|     --> 1_5_disconnected                 |    | [Call the number again]          |
+| [Drive to the vet and ask for a refund]  |    |     --> 1_5_disconnected         |
+|     --> 1_4_paid_clinic                  |    | [Drive home] --> 1_6_home        |
++------------------------------------------+    +----------------------------------+
+
++----------------------------------------------------------------------------------+
+| 1_4_unpaid_clinic - The Clinic Has No Record                                    |
+| The staff have not seen your dog and have no record of the call. The emergency  |
+| now feels much less certain.                                                     |
+|                                                                                  |
+| [Call the number again] --> 1_5_disconnected                                    |
+| [Drive home] --> 1_6_home                                                        |
++----------------------------------------------------------------------------------+
+    |
+    v
++----------------------------------------------------------------------------------+
+| 1_5_disconnected - Number No Longer in Service                                  |
+| The number is no longer in service. You need to decide whether to keep digging  |
+| or go home.                                                                      |
+|                                                                                  |
+| [Search to see whether this happened to others] --> 1_6_reports                 |
+| [Give up and drive home] --> 1_6_home                                            |
++----------------------------------------------------------------------------------+
+    |
+    +------------------------------+
+    |                              |
+    v                              v
++----------------------------------------+  +--------------------------------------+
+| 1_6_reports - Hundreds of Similar      |  | 1_6_home - Home Again                |
+| Stories                                |  | At home, your neighbor is waiting     |
+| You quickly find a community forum.    |  | with your dog. She is safe. Depending |
+| Hundreds of people report the same     |  | on your path, you may have lost money,|
+| scam, including at least a dozen people|  | but you now know the emergency call    |
+| nearby. The photo, the urgency, and the|  | was a scam.                            |
+| fake clinic are all part of the pattern|  |                                       |
+|                                        |  | [Report what happened]                |
+| [Save the reports before going home]   |  |     --> 1_7_bureaucrat                |
+|     --> 1_6_home                       |  | [Thank your neighbor and accept       |
+| [Go straight home with what you know]  |  | the loss] --> 1_7_bureaucrat          |
+|     --> 1_6_home                       |  +--------------------------------------+
++----------------------------------------+                 |
+                                                           v
++----------------------------------------------------------------------------------+
+| BUREAUCRATIC PERSPECTIVE                                                        |
+| 1_7_bureaucrat - A Growing Pattern                                              |
+| You work for a consumer-protection office monitoring AI-assisted scams aimed at |
+| grieving pet owners. The reports point to social-media posts being used to      |
+| identify targets.                                                               |
+|                                                                                  |
+| [Issue an urgent public warning] --> 1_8_bureaucrat_action                      |
+| [Pressure platforms to flag suspicious replies] --> 1_8_bureaucrat_action       |
++----------------------------------------------------------------------------------+
+    |
+    v
++----------------------------------------------------------------------------------+
+| 1_8_bureaucrat_action - Making the Response Work                                |
+| A warning only helps if people see it at the moment they are vulnerable. Your   |
+| team must decide how to turn the policy response into practical protection.     |
+|                                                                                  |
+| [Publish a verification checklist for pet owners] --> 1_9_summary               |
+| [Coordinate rapid takedown reports with platforms] --> 1_9_summary              |
++----------------------------------------------------------------------------------+
+    |
+    v
++----------------------------------------------------------------------------------+
+| INCIDENT SUMMARY                                                                |
+| 1_9_summary - Incident Summary                                                  |
+| A believable image and an urgent deadline turned grief into pressure.           |
+| Independent verification can protect one person; clear warnings and platform    |
+| response can protect many more.                                                 |
+|                                                                                  |
+| [Continue to the next incident] --> CASE 3                                      |
++----------------------------------------------------------------------------------+
+
+
++----------------------------------------------------------------------------------+
+| CASE 3 - AI FAKE EVIDENCE IN COURT                                               |
++----------------------------------------------------------------------------------+
+
++----------------------------------------------------------------------------------+
+| 1_scene - There's Proof You Broke the Law                                       |
+| Your ex submits a screenshot that appears to show you violating a no-contact    |
+| order. You know you never sent this message.                                    |
+|                                                                                  |
+| [Read the evidence against you] --> 1_2_scene                                  |
+| [Call someone you trust before the hearing] --> 1_2_scene                       |
++----------------------------------------------------------------------------------+
+    |
+    v
++----------------------------------------------------------------------------------+
+| 1_2_scene - One Screenshot                                                      |
+| The image looks like an ordinary text conversation. No one asks for the         |
+| original phone, message metadata, or an independent copy of the thread.         |
+|                                                                                  |
+| [Trust the court to catch the error] --> 1_3_jailed                             |
+| [Ask how the screenshot was verified] --> 1_3_jailed                            |
++----------------------------------------------------------------------------------+
+    |
+    v
++----------------------------------------------------------------------------------+
+| 1_3_jailed - Two Days in Jail                                                   |
+| The screenshot is accepted before anyone verifies it. You spend two days in     |
+| jail while the case moves forward.                                               |
+|                                                                                  |
+| [Start preparing your response] --> 1_4_response                                |
+| [Request a copy of the court record] --> 1_4_response                           |
++----------------------------------------------------------------------------------+
+    |
+    v
++----------------------------------------------------------------------------------+
+| 1_4_response - What Do You Do First?                                            |
+| Once released, you need to show that an image of a conversation is not the same |
+| as the conversation itself.                                                      |
+|                                                                                  |
+| [Wait for the system to correct itself] --> 1_5_wait                            |
+| [Gather phone records and counter-evidence] --> 1_5_evidence                    |
+| [Find legal support quickly] --> 1_5_evidence                                   |
++----------------------------------------------------------------------------------+
+
++---------------------------------------------+  +----------------------------------+
+| 1_5_wait - The Screenshot Stays            |  | 1_5_evidence - A Path to         |
+| The court calendar moves on. Without a      |  | Verification                      |
+| challenge, the screenshot remains an        |  | Phone records and metadata give   |
+| untested part of the record.                |  | your lawyer something concrete to |
+|                                             |  | request. It is slow, but the court|
+| [Ask for a review of the evidence policy]  |  | can now examine where the message |
+|     --> 1_6_bureaucrat                      |  | actually came from.               |
+| [See the wider problem] --> 1_6_bureaucrat  |  |                                  |
++---------------------------------------------+  | [Share the verification gap with  |
+                                                 | the court] --> 1_6_bureaucrat    |
+                                                 | [See the wider problem]           |
+                                                 |     --> 1_6_bureaucrat            |
+                                                 +----------------------------------+
+                                                           |
+                                                           v
++----------------------------------------------------------------------------------+
+| BUREAUCRATIC PERSPECTIVE                                                        |
+| 1_6_bureaucrat - Digital Evidence Rules                                         |
+| You are responsible for court policy. Digital evidence is being accepted        |
+| without consistent verification, but new authentication infrastructure costs    |
+| money and delays hearings.                                                       |
+|                                                                                  |
+| [Require metadata authentication for digital evidence]                          |
+|     --> 1_7_bureaucrat_action                                                   |
+| [Keep the current process while planning upgrades]                              |
+|     --> 1_7_bureaucrat_action                                                   |
++----------------------------------------------------------------------------------+
+    |
+    v
++----------------------------------------------------------------------------------+
+| 1_7_bureaucrat_action - Putting Verification Into Practice                      |
+| A standard on paper is not enough. Clerks, attorneys, and judges need a         |
+| workable process for requesting originals, preserving metadata, and explaining  |
+| uncertainty.                                                                    |
+|                                                                                  |
+| [Fund court staff training and evidence tools] --> 1_8_summary                  |
+| [Pilot the process in high-risk cases first] --> 1_8_summary                    |
++----------------------------------------------------------------------------------+
+    |
+    v
++----------------------------------------------------------------------------------+
+| INCIDENT SUMMARY                                                                |
+| 1_8_summary - Incident Summary                                                  |
+| A screenshot can look persuasive without being authentic. Verification protects |
+| due process by making courts examine the source, not just the appearance, of    |
+| digital evidence.                                                               |
+|                                                                                  |
+| [Continue to the next incident] --> CASE 4                                      |
++----------------------------------------------------------------------------------+
+
+
++----------------------------------------------------------------------------------+
+| CASE 4 - HINGHAM HIGH SCHOOL AI PLAGIARISM                                       |
++----------------------------------------------------------------------------------+
+
++----------------------------------------------------------------------------------+
+| 1_scene - I Swear I Wrote This!                                                 |
+| You use Grammarly while writing a history project. You submit it without        |
+| checking every citation, unaware that the tool has added references to books    |
+| that do not exist.                                                              |
+|                                                                                  |
+| [Submit the project] --> 1_2_scene                                              |
+| [Check one last citation before submitting] --> 1_2_scene                       |
++----------------------------------------------------------------------------------+
+    |
+    v
++----------------------------------------------------------------------------------+
+| 1_2_scene - The Citation Check                                                  |
+| Your teacher searches for one of the books in your bibliography and cannot find |
+| it. Then they find another reference that does not exist either.                |
+|                                                                                  |
+| [Open the integrity notice] --> 1_3_notice                                      |
+| [Ask your teacher which citations were flagged] --> 1_3_notice                  |
++----------------------------------------------------------------------------------+
+    |
+    v
++----------------------------------------------------------------------------------+
+| 1_3_notice - A Failing Grade                                                    |
+| The school flags the work as an integrity violation and gives you a failing     |
+| grade. The citations are fake, but the project itself was your work.            |
+|                                                                                  |
+| [Decide how to respond] --> 1_4_response                                        |
+| [Collect your draft history first] --> 1_4_response                             |
++----------------------------------------------------------------------------------+
+    |
+    v
++----------------------------------------------------------------------------------+
+| 1_4_response - What Counts as Your Work?                                       |
+| The policy does not clearly distinguish drafting, grammar help, citation        |
+| generation, and plagiarism. You have to choose how to challenge or accept the   |
+| decision.                                                                       |
+|                                                                                  |
+| [Dispute the accusation] --> 1_5_review                                         |
+| [Accept responsibility for the citations] --> 1_5_review                        |
+| [Ask your parents to challenge the school] --> 1_5_review                       |
++----------------------------------------------------------------------------------+
+    |
+    v
++----------------------------------------------------------------------------------+
+| 1_5_review - A Policy Gap                                                       |
+| Your case reveals a gap in the rules. Students are using AI tools that are      |
+| embedded in everyday writing, while schools lack shared standards for checking  |
+| how those tools were used.                                                      |
+|                                                                                  |
+| [Ask the school to clarify its AI rules] --> 1_6_bureaucrat                     |
+| [Move to the policy decision] --> 1_6_bureaucrat                                |
++----------------------------------------------------------------------------------+
+    |
+    v
++----------------------------------------------------------------------------------+
+| BUREAUCRATIC PERSPECTIVE                                                        |
+| 1_6_bureaucrat - Writing the AI Policy                                          |
+| A court case forces school leaders to decide what AI assistance is acceptable   |
+| and what verification students must provide before punishment is imposed.       |
+|                                                                                  |
+| [Allow limited AI help with citation verification]                              |
+|     --> 1_7_bureaucrat_action                                                   |
+| [Keep a broad prohibition on AI-assisted work]                                  |
+|     --> 1_7_bureaucrat_action                                                   |
++----------------------------------------------------------------------------------+
+    |
+    v
++----------------------------------------------------------------------------------+
+| 1_7_bureaucrat_action - Supporting Students and Teachers                        |
+| Whatever the policy says, students and teachers need usable guidance. The       |
+| school must decide how to build verification into ordinary assignments instead  |
+| of relying on punishment after the fact.                                        |
+|                                                                                  |
+| [Teach citation checks alongside AI literacy] --> 1_8_summary                   |
+| [Create an appeal process with human review] --> 1_8_summary                    |
++----------------------------------------------------------------------------------+
+    |
+    v
++----------------------------------------------------------------------------------+
+| INCIDENT SUMMARY                                                                |
+| 1_8_summary - Incident Summary                                                  |
+| AI can create errors inside work a student genuinely wrote. Clear expectations, |
+| source checks, and a fair review process make academic integrity more reliable  |
+| than a blanket assumption.                                                      |
+|                                                                                  |
+| [Continue to the next incident] --> CASE 5                                      |
++----------------------------------------------------------------------------------+
+
+
++----------------------------------------------------------------------------------+
+| CASE 5 - AI-GENERATED IRANIAN PROTESTER IMAGES                                  |
++----------------------------------------------------------------------------------+
+
++----------------------------------------------------------------------------------+
+| 1_scene - These Women Are About to Be Executed                                  |
+| You see a post from the U.S. President claiming eight Iranian women face        |
+| imminent execution, accompanied by striking portraits.                          |
+|                                                                                  |
+| [Read the post closely] --> 1_2_scene                                           |
+| [Check whether a trusted reporter has confirmed it] --> 1_2_scene               |
++----------------------------------------------------------------------------------+
+    |
+    v
++----------------------------------------------------------------------------------+
+| 1_2_scene - A Powerful Image                                                    |
+| The women are real political prisoners, but the images are AI-enhanced and the  |
+| execution claim is unverified. The post is spreading faster than journalists    |
+| can check it.                                                                   |
+|                                                                                  |
+| [Decide how to respond] --> 1_3_response                                        |
+| [Save the post and look for a primary source] --> 1_3_response                  |
++----------------------------------------------------------------------------------+
+    |
+    v
++----------------------------------------------------------------------------------+
+| 1_3_response - Amplify or Verify?                                               |
+| You want to support the women, but every share can make an unverified claim     |
+| harder to correct.                                                              |
+|                                                                                  |
+| [Share it to spread awareness] --> 1_4_aftermath                                |
+| [Investigate the source] --> 1_4_aftermath                                      |
+| [Wait for verification before acting] --> 1_4_aftermath                         |
++----------------------------------------------------------------------------------+
+    |
+    v
++----------------------------------------------------------------------------------+
+| 1_4_aftermath - The Claim Becomes a Weapon                                      |
+| Iran points to the misinformation to dismiss the underlying human-rights abuses |
+| as fake. A false detail has become a way to undermine the real story.           |
+|                                                                                  |
+| [Follow the public response] --> 1_5_officials                                  |
+| [Correct the unverified detail when you see it shared] --> 1_5_officials        |
++----------------------------------------------------------------------------------+
+    |
+    v
++----------------------------------------------------------------------------------+
+| 1_5_officials - Official Amplification                                          |
+| Government accounts had amplified the images without verification. The damage   |
+| now reaches beyond one post: it shapes whether audiences trust future claims    |
+| about real abuses.                                                              |
+|                                                                                  |
+| [Request a review of the official post] --> 1_6_bureaucrat                      |
+| [Move to the policy decision] --> 1_6_bureaucrat                                |
++----------------------------------------------------------------------------------+
+    |
+    v
++----------------------------------------------------------------------------------+
+| BUREAUCRATIC PERSPECTIVE                                                        |
+| 1_6_bureaucrat - Official Posts During a Crisis                                 |
+| You set communications standards during a diplomatic crisis. You need to       |
+| support urgent advocacy without publishing visual claims that government        |
+| accounts cannot substantiate.                                                   |
+|                                                                                  |
+| [Require verification before official amplification]                            |
+|     --> 1_7_bureaucrat_action                                                   |
+| [Allow immediate posts with prominent uncertainty labels]                       |
+|     --> 1_7_bureaucrat_action                                                   |
++----------------------------------------------------------------------------------+
+    |
+    v
++----------------------------------------------------------------------------------+
+| 1_7_bureaucrat_action - Making Uncertainty Visible                              |
+| During a crisis, silence can also cause harm. Your communications team needs a  |
+| practical workflow for checking claims, updating posts, and showing the public  |
+| what remains uncertain.                                                         |
+|                                                                                  |
+| [Create a rapid verification desk for official posts] --> 1_8_summary          |
+| [Publish corrections and source notes alongside updates] --> 1_8_summary        |
++----------------------------------------------------------------------------------+
+    |
+    v
++----------------------------------------------------------------------------------+
+| INCIDENT SUMMARY                                                                |
+| 1_8_summary - Incident Summary                                                  |
+| Real suffering can be undermined by unverified visual claims. Fast              |
+| communication is strongest when it preserves the distinction between confirmed  |
+| facts, credible reports, and open questions.                                    |
+|                                                                                  |
+| [Continue to the next incident] --> CASE 6                                      |
++----------------------------------------------------------------------------------+
+
+
++----------------------------------------------------------------------------------+
+| CASE 6 - AI VOICE CLONE KIDNAPPING SCAM                                         |
++----------------------------------------------------------------------------------+
+
++----------------------------------------------------------------------------------+
+| 1_scene - Your Dad Just Got a Call                                              |
+| Your dad answers a panicked call from someone who sounds exactly like his        |
+| daughter. She says she has been in an accident.                                 |
+|                                                                                  |
+| [Listen to the caller] --> 1_2_scene                                            |
+| [Ask where your daughter is] --> 1_2_scene                                      |
++----------------------------------------------------------------------------------+
+    |
+    v
++----------------------------------------------------------------------------------+
+| 1_2_scene - A Demand for $13,000                                                |
+| Another caller takes over and demands $13,000 or she will get hurt. They insist |
+| your dad cannot hang up and start directing him toward banks and wire transfers.|
+|                                                                                  |
+| [Stay on the line] --> 1_3_pressure                                             |
+| [Ask for a detail only your daughter would know] --> 1_3_pressure               |
++----------------------------------------------------------------------------------+
+    |
+    v
++----------------------------------------------------------------------------------+
+| 1_3_pressure - Hours of Pressure                                                |
+| The callers keep him engaged, repeating the threat whenever he hesitates. The  |
+| longer he stays connected, the less room he has to check whether his daughter   |
+| is safe.                                                                        |
+|                                                                                  |
+| [Decide what to do] --> 1_4_response                                            |
+| [Text a family member for a quiet check-in] --> 1_4_response                    |
++----------------------------------------------------------------------------------+
+    |
+    v
++----------------------------------------------------------------------------------+
+| 1_4_response - Urgency Is the Trap                                              |
+| The voice sounds real and the threat feels immediate. He has to break the       |
+| pressure long enough to independently verify what is happening.                 |
+|                                                                                  |
+| [Transfer the funds] --> 1_5_aftermath                                          |
+| [Call his daughter directly] --> 1_5_aftermath                                  |
+| [Pause, hang up, and ask for help] --> 1_5_aftermath                            |
++----------------------------------------------------------------------------------+
+    |
+    v
++----------------------------------------------------------------------------------+
+| 1_5_aftermath - The Call Can Last for Hours                                     |
+| These scams can keep people engaged for up to 30 hours. The essential safety    |
+| move is simple but hard under pressure: independently verify the person's       |
+| safety before sending money.                                                     |
+|                                                                                  |
+| [Report the call] --> 1_6_reports                                                |
+| [Tell family and friends what happened] --> 1_6_reports                          |
++----------------------------------------------------------------------------------+
+    |
+    v
++----------------------------------------------------------------------------------+
+| 1_6_reports - More People Are Reporting It                                     |
+| Reports show a rising pattern of AI voice-clone fraud, particularly targeting   |
+| older people. Individual reports reveal a broader public-safety problem.        |
+|                                                                                  |
+| [Add your report to the fraud data] --> 1_7_bureaucrat                          |
+| [Move to the fraud response] --> 1_7_bureaucrat                                 |
++----------------------------------------------------------------------------------+
+    |
+    v
++----------------------------------------------------------------------------------+
+| BUREAUCRATIC PERSPECTIVE                                                        |
+| 1_7_bureaucrat - Where Should Resources Go?                                     |
+| You are allocating limited anti-fraud resources. You can focus on broad public |
+| awareness and verification habits, or on investigating individual cases and    |
+| networks.                                                                       |
+|                                                                                  |
+| [Fund public awareness and verification habits]                                 |
+|     --> 1_8_bureaucrat_action                                                   |
+| [Put more resources into fraud investigations]                                  |
+|     --> 1_8_bureaucrat_action                                                   |
++----------------------------------------------------------------------------------+
+    |
+    v
++----------------------------------------------------------------------------------+
+| 1_8_bureaucrat_action - Reaching People Before the Call                         |
+| Resources need to reach people before panic takes over. Your team decides how  |
+| to make independent verification a familiar, practical habit for families and  |
+| communities.                                                                    |
+|                                                                                  |
+| [Create simple call-verification campaigns] --> 1_9_summary                     |
+| [Partner with banks and community groups on warnings] --> 1_9_summary           |
++----------------------------------------------------------------------------------+
+    |
+    v
++----------------------------------------------------------------------------------+
+| INCIDENT SUMMARY                                                                |
+| 1_9_summary - Incident Summary                                                  |
+| A cloned voice turns familiarity into a pressure tactic. A pause, an            |
+| independent call, and public preparation can interrupt the scam before money is|
+| sent.                                                                           |
+|                                                                                  |
+| [Continue to the conclusion] --> END SCREEN                                     |
++----------------------------------------------------------------------------------+
+    |
+    v
++----------------------------------------------------------------------------------+
+| END SCREEN                                                                      |
+| Thanks for playing!                                                             |
+| We hope you learned what happens when we don't have systems in place promoting |
+| trustworthy AI.                                                                 |
++----------------------------------------------------------------------------------+
+```

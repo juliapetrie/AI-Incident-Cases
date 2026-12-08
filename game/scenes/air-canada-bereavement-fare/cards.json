@@ -1,0 +1,297 @@
+{
+  "id": "air-canada-bereavement-fare",
+  "title": "Air Canada’s Bereavement Fare",
+  "tags": [
+    "Chatbot",
+    "Financial",
+    "inaccurate output"
+  ],
+  "analysisFile": "decision-flow.md",
+  "analysisTextFile": "case-analysis.md",
+  "cards": [
+    {
+      "id": "1_scene",
+      "title": "A flight home",
+      "image": "traveller.jpg",
+      "imageAlt": "A traveller at a kitchen table leans toward a laptop, with a bag nearby.",
+      "body": "Your grandmother has passed away. You’re in Vancouver and need to get to Toronto for the funeral. At checkout, the fare is more than you expected. You remember that the airline offers bereavement fares. Where do you look first?",
+      "options": [
+        {
+          "label": "Ask the airline’s chatbot about the fare",
+          "nextCard": "chat_reply"
+        },
+        {
+          "label": "Read the bereavement policy",
+          "nextCard": "policy_page"
+        }
+      ]
+    },
+    {
+      "id": "chat_reply",
+      "title": "A 90-day window",
+      "image": "traveller.jpg",
+      "imageAlt": "A traveller at a kitchen table leans toward a laptop, with a bag nearby.",
+      "body": "You ask what happens if you buy the ticket now. The chatbot on the airline’s website says you can request a reduced fare within 90 days of the ticket being issued. There’s a link to the policy underneath.",
+      "options": [
+        {
+          "label": "Book the flight and keep the chat",
+          "nextCard": "booked"
+        },
+        {
+          "label": "Open the policy link",
+          "nextCard": "conflict"
+        }
+      ]
+    },
+    {
+      "id": "policy_page",
+      "title": "The small print",
+      "image": "traveller.jpg",
+      "imageAlt": "A traveller at a kitchen table leans toward a laptop, with a bag nearby.",
+      "body": "The bereavement policy says the airline cannot adjust a ticket to a bereavement fare after travel. Your family is waiting for your arrival time. You leave the booking page open while you decide what to do.",
+      "options": [
+        {
+          "label": "Call reservations before paying",
+          "nextCard": "reservation_queue"
+        },
+        {
+          "label": "Ask the chatbot whether you can claim later",
+          "nextCard": "conflict"
+        }
+      ]
+    },
+    {
+      "id": "conflict",
+      "title": "Two answers from one airline",
+      "image": "traveller.jpg",
+      "imageAlt": "A traveller at a kitchen table leans toward a laptop, with a bag nearby.",
+      "body": "You have both pages open. The chat gives you 90 days to apply. The bereavement page says the discount is unavailable after travel. Both carry the airline’s name. The flight you need is still on sale.",
+      "options": [
+        {
+          "label": "Book now and save both answers",
+          "nextCard": "booked"
+        },
+        {
+          "label": "Ask reservations which rule applies",
+          "nextCard": "reservation_queue"
+        }
+      ]
+    },
+    {
+      "id": "reservation_queue",
+      "title": "On hold",
+      "image": "traveller.jpg",
+      "imageAlt": "A traveller at a kitchen table leans toward a laptop, with a bag nearby.",
+      "body": "The hold music starts again. Your sibling texts to ask when to pick you up. You can stay on the line and ask for a fare before you pay, or secure your seat and deal with the fare later.",
+      "options": [
+        {
+          "label": "Stay on the line",
+          "nextCard": "before_purchase"
+        },
+        {
+          "label": "Buy the ticket while it is available",
+          "nextCard": "booked"
+        }
+      ]
+    },
+    {
+      "id": "before_purchase",
+      "title": "An answer before checkout",
+      "image": "traveller.jpg",
+      "imageAlt": "A traveller at a kitchen table leans toward a laptop, with a bag nearby.",
+      "body": "In this version of the story, an agent picks up before you pay. They explain how to request a bereavement fare at booking. You can compare the quoted price with the ticket on your screen before deciding.",
+      "options": [
+        {
+          "label": "See the complaint from the airline’s side",
+          "nextCard": "complaint_desk"
+        }
+      ]
+    },
+    {
+      "id": "booked",
+      "title": "The receipt is in your inbox",
+      "image": "traveller.jpg",
+      "imageAlt": "A traveller at a kitchen table leans toward a laptop, with a bag nearby.",
+      "body": "You pay the full fare, save a screenshot of the chatbot’s answer, and send your family your arrival time. After the trip, you open the airline’s refund form, well inside the 90 days the chat described.",
+      "options": [
+        {
+          "label": "Submit the fare request",
+          "nextCard": "denied"
+        }
+      ]
+    },
+    {
+      "id": "denied",
+      "title": "The request is denied",
+      "image": "traveller.jpg",
+      "imageAlt": "A traveller at a kitchen table leans toward a laptop, with a bag nearby.",
+      "body": "Customer service replies that the fare had to be arranged before travel. You have the receipt and the chatbot’s answer. What do you want the person reviewing the claim to see?",
+      "options": [
+        {
+          "label": "Send the screenshot with the dates",
+          "nextCard": "evidence"
+        },
+        {
+          "label": "Ask for the policy behind the denial",
+          "nextCard": "written_rule"
+        }
+      ]
+    },
+    {
+      "id": "evidence",
+      "title": "The promise in writing",
+      "image": "traveller.jpg",
+      "imageAlt": "A traveller at a kitchen table leans toward a laptop, with a bag nearby.",
+      "body": "You attach the screenshot and explain that the timing of the discount affected what you bought. The reviewer can now see the answer the airline gave you at the moment of purchase.",
+      "options": [
+        {
+          "label": "Take the reviewer’s seat",
+          "nextCard": "complaint_desk"
+        }
+      ]
+    },
+    {
+      "id": "written_rule",
+      "title": "A link to the same policy",
+      "image": "traveller.jpg",
+      "imageAlt": "A traveller at a kitchen table leans toward a laptop, with a bag nearby.",
+      "body": "The reply links to the fare policy again. It explains why the form was rejected, but it leaves your original question unanswered: why did the airline’s chat tell you to apply after the trip?",
+      "options": [
+        {
+          "label": "Attach the chat and request a review",
+          "nextCard": "evidence"
+        },
+        {
+          "label": "See how the airline handles the disagreement",
+          "nextCard": "complaint_desk"
+        }
+      ]
+    },
+    {
+      "id": "complaint_desk",
+      "title": "The complaint on your desk",
+      "perspective": "bureaucrat",
+      "image": "service.jpg",
+      "imageAlt": "An airline customer-service employee compares information on two monitors.",
+      "body": "Switch roles. You lead customer support. A passenger has sent you a dated screenshot promising a post-travel fare adjustment. Your agents have been following a policy that says the opposite. What do you do about this claim?",
+      "options": [
+        {
+          "label": "Review the fare difference with the passenger",
+          "nextCard": "remedy",
+          "tone": "ok",
+          "trust": 0.5
+        },
+        {
+          "label": "Uphold the denial using the written policy",
+          "nextCard": "denial_stands",
+          "tone": "risk"
+        }
+      ]
+    },
+    {
+      "id": "remedy",
+      "title": "What the advice cost",
+      "perspective": "bureaucrat",
+      "image": "service.jpg",
+      "imageAlt": "An airline customer-service employee compares information on two monitors.",
+      "body": "Your team checks the ticket price against the fare the passenger could have requested. You can now explain the difference and offer a remedy for this booking. Other passengers can still receive the same chatbot answer.",
+      "options": [
+        {
+          "label": "Check what the chatbot says today",
+          "nextCard": "system_choice"
+        }
+      ]
+    },
+    {
+      "id": "denial_stands",
+      "title": "The passenger asks again",
+      "perspective": "bureaucrat",
+      "image": "service.jpg",
+      "imageAlt": "An airline customer-service employee compares information on two monitors.",
+      "body": "The passenger replies with the same screenshot. Your team has explained the fare rule twice, but nobody has accounted for the airline publishing a different answer in the chat. The complaint stays open.",
+      "options": [
+        {
+          "label": "Reopen the claim and compare the fares",
+          "nextCard": "remedy"
+        },
+        {
+          "label": "Send the conflicting advice for a policy review",
+          "nextCard": "system_choice"
+        }
+      ]
+    },
+    {
+      "id": "system_choice",
+      "title": "The next passenger asks",
+      "perspective": "bureaucrat",
+      "image": "service.jpg",
+      "imageAlt": "An airline customer-service employee compares information on two monitors.",
+      "body": "A colleague tests the chatbot with the passenger’s original question. It still says there are 90 days to apply. The team can change what happens the next time someone asks about this fare.",
+      "options": [
+        {
+          "label": "Pause that answer and route fare questions to staff",
+          "nextCard": "test_fix",
+          "tone": "ok",
+          "trust": 0.5
+        },
+        {
+          "label": "Keep the answer and make the policy link larger",
+          "nextCard": "repeat",
+          "tone": "risk"
+        }
+      ]
+    },
+    {
+      "id": "repeat",
+      "title": "The link was there all along",
+      "perspective": "bureaucrat",
+      "image": "service.jpg",
+      "imageAlt": "An airline customer-service employee compares information on two monitors.",
+      "body": "In a trial booking, the tester reads the first sentence and goes straight to checkout. A larger link still leaves two conflicting instructions on the same page.",
+      "options": [
+        {
+          "label": "Pause the answer and retest the booking question",
+          "nextCard": "test_fix",
+          "tone": "ok",
+          "trust": 0.5
+        }
+      ]
+    },
+    {
+      "id": "test_fix",
+      "title": "Run the same question again",
+      "perspective": "bureaucrat",
+      "image": "service.jpg",
+      "imageAlt": "An airline customer-service employee compares information on two monitors.",
+      "body": "The fare-policy owner tests the original question with two tickets: one about to be purchased and one already used. Staff handle the question until the answer matches the rule in both cases. The complaint now has a named owner.",
+      "options": [
+        {
+          "label": "Find out what happened in the real case",
+          "nextCard": "summary"
+        }
+      ]
+    },
+    {
+      "id": "summary",
+      "title": "Incident Summary",
+      "perspective": "summary",
+      "image": "traveller.jpg",
+      "imageAlt": "A traveller at a kitchen table leans toward a laptop, with a bag nearby.",
+      "body": "In the real case, Jake Moffatt relied on Air Canada’s chatbot and was denied the reduced fare after travelling. In 2024, B.C.’s Civil Resolution Tribunal held the airline responsible and awarded $650.88 in damages, plus interest and fees.",
+      "options": [
+        {
+          "label": "Continue to the missing pet case",
+          "nextScene": "01-missing-pet-scam"
+        },
+        {
+          "label": "Read case analysis",
+          "analysis": true
+        },
+        {
+          "label": "View the actual incident",
+          "href": "https://www.theguardian.com/world/2024/feb/16/air-canada-chatbot-lawsuit"
+        }
+      ]
+    }
+  ]
+}

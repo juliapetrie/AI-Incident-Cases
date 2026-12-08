@@ -1,0 +1,163 @@
+```text
+------------------------------------------------- UML -----------------------------------------------------------
+
+[START GAME]
+     |
+     v
+
++--------------------------------------------------------------------------------+
+| CASE 1: AIR CANADA BEREAVEMENT FARE                                            |
+|                                                                                |
+| INDIVIDUAL                                                                     |
+| [Find a flight home] --> [Ask the chatbot] or [Read the bereavement policy]    |
+| [Two different answers] --> [Call before purchase] or [Book the ticket]        |
+| [Buy the full fare] --> [Request an adjustment] --> [Denial]                   |
+| [Denial] --> [Send screenshot] or [Ask for the policy]                         |
+|                                                                                |
+| BUREAUCRATIC                                                                   |
+| [Review complaint] --> [Compare fares] or [Uphold denial]                      |
+| [Test the chatbot] --> [Pause and test] or [Enlarge link and retest]           |
+|                                                                                |
+| SUMMARY                                                                        |
+| [Tribunal decision and fare difference] --> CASE 2                             |
++--------------------------------------------------------------------------------+
+     |
+     v
+
++--------------------------------------------------------------------------------+
+| CASE 2: MISSING PET AI SCAM                                                     |
++--------------------------------------------------------------------------------+
+| INDIVIDUAL                                                                     |
+|                                                                                |
+| [Dog is missing]                                                              |
+|        |                                                                       |
+|        +--> [Post online]                                                      |
+|        |                                                                       |
+|        +--> [Put up flyers]                                                    |
+|                    |                                                           |
+|                    v                                                           |
+|       [Caller: dog needs $2,800 surgery + photo evidence]                    |
+|                    |                                                           |
+|       +------------+------------+                                             |
+|       |                         |                                             |
+| [Send money -1]         [Find clinic +0.5]                                   |
+|       |                         |                                             |
+| [Open door / drive]     [Call for address / drive there]                     |
+|       |                         |                                             |
+|       +------------> [Clinic has no record / number disconnected]            |
+|                                      |                                         |
+|                       [Search scam reports / go home]                         |
+|                                      |                                         |
+|                            [Dog is safely home]                                |
+|                                      |                                         |
+| BUREAUCRATIC                         v                                         |
+| [Public warning +0.5 / platform flags]                                       |
+|                                      |                                         |
+| [Verification checklist +0.5 / rapid takedowns]                              |
+|                                      |                                         |
+| SUMMARY                              v                                         |
+| [Urgency + believable images can bypass verification]                         |
++--------------------------------------------------------------------------------+
+     |
+     v
+
++--------------------------------------------------------------------------------+
+| CASE 3: AI FAKE EVIDENCE IN COURT                                              |
++--------------------------------------------------------------------------------+
+| INDIVIDUAL                                                                     |
+| [Fake no-contact-order screenshot submitted]                                  |
+|                    |                                                           |
+| [Trust court -1 / ask how it was verified +0.5]                               |
+|                    |                                                           |
+| [Jailed for two days]                                                         |
+|                    |                                                           |
+| [Wait for correction -1 / gather records +0.5 / find legal help]             |
+|                    |                                                           |
+| [Untested screenshot remains / metadata creates a verification path]          |
+|                    |                                                           |
+| BUREAUCRATIC                                                                     |
+| [Require metadata authentication +0.5 / defer upgrades]                      |
+|                    |                                                           |
+| [Train court staff +0.5 / pilot high-risk cases]                              |
+|                    |                                                           |
+| SUMMARY                                                                            |
+| [Digital evidence needs source verification, not visual plausibility]         |
++--------------------------------------------------------------------------------+
+     |
+     v
+
++--------------------------------------------------------------------------------+
+| CASE 4: HIGH SCHOOL AI PLAGIARISM                                              |
++--------------------------------------------------------------------------------+
+| INDIVIDUAL                                                                     |
+| [History essay uses Grammarly]                                                 |
+|                    |                                                           |
+| [Submit / check citations +0.5]                                               |
+|                    |                                                           |
+| [Teacher finds fake sources -> failing grade]                                 |
+|                    |                                                           |
+| [Dispute / accept responsibility / challenge school]                          |
+|                    |                                                           |
+| [School policy gap becomes visible]                                           |
+|                    |                                                           |
+| BUREAUCRATIC                                                                     |
+| [Allow limited AI with verification +0.5 / broad ban]                         |
+|                    |                                                           |
+| [Teach citation checks +0.5 / human appeal process]                           |
+|                    |                                                           |
+| SUMMARY                                                                            |
+| [AI-assisted work needs clear rules, checks, and fair review]                 |
++--------------------------------------------------------------------------------+
+     |
+     v
+
++--------------------------------------------------------------------------------+
+| CASE 5: AI-GENERATED IRANIAN PROTESTER IMAGES                                  |
++--------------------------------------------------------------------------------+
+| INDIVIDUAL                                                                     |
+| [Post claims eight women face execution]                                      |
+|                    |                                                           |
+| [Share -1 / investigate +0.5 / wait for verification +0.5]                   |
+|                    |                                                           |
+| [Misinformation is used to undermine real human-rights abuses]                |
+|                    |                                                           |
+| BUREAUCRATIC                                                                     |
+| [Require verification for official posts +0.5 / uncertainty labels]           |
+|                    |                                                           |
+| [Rapid verification desk +0.5 / corrections with source notes]               |
+|                    |                                                           |
+| SUMMARY                                                                            |
+| [Urgent advocacy is stronger when facts and uncertainty stay distinct]        |
++--------------------------------------------------------------------------------+
+     |
+     v
+
++--------------------------------------------------------------------------------+
+| CASE 6: AI VOICE CLONE KIDNAPPING SCAM                                         |
++--------------------------------------------------------------------------------+
+| INDIVIDUAL                                                                     |
+| [Call sounds exactly like your daughter]                                      |
+|                    |                                                           |
+| [Listen / ask a private question +0.5]                                        |
+|                    |                                                           |
+| [Caller demands $13,000 and keeps you on the line]                            |
+|                    |                                                           |
+| [Transfer funds -1 / call daughter +0.5 / pause and get help +0.5]            |
+|                    |                                                           |
+| [Report the call / tell family and friends]                                   |
+|                    |                                                           |
+| BUREAUCRATIC                                                                     |
+| [Fund public awareness +0.5 / fund investigations]                            |
+|                    |                                                           |
+| [Verification campaign +0.5 / bank-community partnerships]                   |
+|                    |                                                           |
+| SUMMARY                                                                            |
+| [Independent verification interrupts pressure before money is sent]           |
++--------------------------------------------------------------------------------+
+     |
+     v
+
++---------------------------+
+| END: THANKS FOR PLAYING   |
++---------------------------+
+```
